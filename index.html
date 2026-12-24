@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equity Research Desk | digitaltrading.com</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #090d16; color: #e2e8f0; display: flex; height: 100vh; overflow: hidden; }
+    .sidebar { width: 320px; background: #0f172a; border-right: 1px solid #1e293b; display: flex; flex-direction: column; padding: 16px; gap: 12px; }
+    .brand { display: flex; align-items: center; justify-content: space-between; }
+    .brand h1 { font-size: 15px; font-weight: 700; color: #38bdf8; letter-spacing: 0.4px; }
+    .brand span { font-size: 11px; color: #64748b; }
+    .search-row { display: flex; gap: 6px; }
+    input, textarea, button { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+    input:focus, textarea:focus { outline: none; border-color: #38bdf8; }
+    .search-row input { flex: 1; text-transform: uppercase; font-weight: 600; }
+    button { background: #0284c7; border: none; font-weight: 600; cursor: pointer; transition: 0.15s; white-space: nowrap; }
+    button:hover { background: #0369a1; }
+    .btn-gen { background: #7c3aed; width: 100%; }
+    .btn-gen:hover { background: #6d28d9; }
+    .btn-save { background: #059669; width: 100%; display: none; }
+    .btn-save:hover { background: #047857; }
+    .btn-sec { background: #1e293b; border: 1px solid #334155; font-size: 12px; width: 100%; }
+    .btn-sec:hover { border-color: #38bdf8; }
+    .watchlist { flex: 1; overflow-y: auto; border-top: 1px solid #1e293b; padding-top: 10px; }
+    .card { padding: 10px 12px; border-radius: 6px; background: #1e293b; margin-bottom: 8px; cursor: pointer; border: 1px solid transparent; transition: 0.15s; }
+    .card:hover, .card.active { border-color: #38bdf8; background: #172554; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
+    .badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #064e3b; color: #34d399; font-weight: 600; }
+    .card-sub { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+    .viewer { flex: 1; display: flex; flex-direction: column; background: #020617; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #0f172a; border-bottom: 1px solid #1e293b; font-size: 13px; }
+    .topbar a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    iframe { flex: 1; width: 100%; border: none; background: #090d16; }
+    .status { font-size: 11px; color: #38bdf8; min-height: 14px; }
+    #manualBox { display: none; border-top: 1px solid #1e293b; padding-top: 10px; gap: 6px; flex-direction: column; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">
+      <h1>⚡ RESEARCH DESK</h1>
+      <span>digitaltrading.com</span>
+    </div>
+
+    <div class="search-row">
+      <input id="tickerInput" type="text" placeholder="Ticker (e.g. AMZN)" onkeydown="if(event.key==='Enter') handleView()" />
+      <button onclick="handleView()">View</button>
+    </div>
+
+    <button class="btn-gen" onclick="generateResearch()">✨ Generate New Report (AI)</button>
+    <button id="saveGitHubBtn" class="btn-save" onclick="saveCurrentToGitHub()">💾 Save Report to GitHub</button>
+    <div id="status" class="status"></div>
+
+    <div class="watchlist" id="watchlist">Loading saved decks...</div>
+
+    <button class="btn-sec" onclick="toggleManual()">+ Paste / Upload HTML Deck</button>
+    <div id="manualBox">
+      <input id="mTicker" type="text" placeholder="Ticker (e.g. NVDA)" style="text-transform:uppercase;" />
+      <input id="mVerdict" type="text" placeholder="Verdict (e.g. ACCUMULATE)" />
+      <textarea id="mHtml" rows="3" placeholder="Paste raw HTML code here..." style="font-family:monospace;font-size:11px;"></textarea>
+      <button class="btn-save" style="display:block;" onclick="previewAndSaveManual()">Preview & Save to GitHub</button>
+    </div>
+  </div>
+
+  <div class="viewer">
+    <div class="topbar">
+      <span id="viewerTitle">Select a stock or enter a ticker symbol</span>
+      <a id="openDirect" href="#" target="_blank" style="display:none;">Open Standalone ↗</a>
+    </div>
+    <iframe id="deckFrame" srcdoc="<div style='color:#64748b;font-family:sans-serif;padding:48px;text-align:center;'><h2>Equity Research Desk</h2><p style='margin-top:8px;font-size:14px;'>Click a saved stock on the left, or type a ticker symbol (e.g. <b>MATW</b>, <b>VNT</b>, <b>AMZN</b>).</p></div>"></iframe>
+  </div>
+
+  <script>
+    // Replace with your deployed Cloudflare Worker URL (leave empty to use static GitHub viewing only)
+    const WORKER_API_URL = "";
+
+    let reports = [];
+    let activeDraft = null; // { ticker, verdict, html }
+
+    async function loadReports() {
+      try {
+        const res = await fetch('./reports.json?t=' + Date.now());
+        reports = await res.json();
+        renderWatchlist(reports);
+      } catch (e) {
+        document.getElementById('watchlist').innerHTML =
+          '<div style="font-size:12px;color:#f87171;">Could not load reports.json</div>';
+      }
+    }
+
+    function renderWatchlist(list) {
+      const box = document.getElementById('watchlist');
+      if (!list.length) {
+        box.innerHTML = '<div style="font-size:12px;color:#64748b;">No saved decks yet.</div>';
+        return;
+      }
+      box.innerHTML = list.map(r => `
+        <div class="card" onclick="openSaved('${r.ticker}', '${r.file}')">
+          <div class="card-top">
+            <span>${r.ticker}</span>
+            <span class="badge">${r.verdict || 'WATCH'}</span>
+          </div>
+          <div class="card-sub">${r.updated || ''} ${r.spot ? '&bull; Spot: $' + r.spot : ''} ${r.ev ? '&bull; EV: $' + r.ev : ''}</div>
+        </div>
+      `).join('');
+    }
+
+    function openSaved(ticker, file) {
+      activeDraft = null;
+      document.getElementById('saveGitHubBtn').style.display = 'none';
+      document.getElementById('viewerTitle').textContent = `${ticker} — Saved Pitch Deck`;
+      const link = document.getElementById('openDirect');
+      link.href = `./${file}`;
+      link.style.display = 'inline';
+      const frame = document.getElementById('deckFrame');
+      frame.removeAttribute('srcdoc');
+      frame.src = `./${file}`;
+      setStatus('');
+    }
+
+    function handleView() {
+      const t = document.getElementById('tickerInput').value.toUpperCase().trim();
+      if (!t) return renderWatchlist(reports);
+      const found = reports.find(r => r.ticker.toUpperCase() === t);
+      if (found) openSaved(found.ticker, found.file);
+      else setStatus(`No saved report for ${t}. Click "Generate New Report" or upload HTML.`);
+    }
+
+    async function generateResearch() {
+      const ticker = document.getElementById('tickerInput').value.toUpperCase().trim();
+      if (!ticker) return setStatus('Enter a ticker symbol first (e.g. AMZN).');
+      if (!WORKER_API_URL) return setStatus('Set WORKER_API_URL in index.html to enable live AI generation.');
+
+      setStatus(`Generating ${ticker} deck via Gemini...`);
+      try {
+        const res = await fetch(`${WORKER_API_URL}/api/generate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ticker })
+        });
+        const data = await res.json();
+        if (!data.html) throw new Error(data.error || 'No HTML returned');
+
+        activeDraft = { ticker, verdict: data.verdict || 'RESEARCH', html: data.html };
+        document.getElementById('viewerTitle').textContent = `${ticker} — Unsaved AI Draft`;
+        document.getElementById('openDirect').style.display = 'none';
+        document.getElementById('deckFrame').srcdoc = data.html;
+        document.getElementById('saveGitHubBtn').style.display = 'block';
+        setStatus(`Ready! Click "Save Report to GitHub" to publish ${ticker}.html.`);
+      } catch (e) {
+        setStatus('Error: ' + e.message);
+      }
+    }
+
+    async function saveCurrentToGitHub() {
+      if (!activeDraft) return;
+      if (!WORKER_API_URL) return setStatus('Set WORKER_API_URL in index.html to save to GitHub.');
+
+      setStatus(`Saving ${activeDraft.ticker}.html to GitHub...`);
+      try {
+        const res = await fetch(`${WORKER_API_URL}/api/save`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(activeDraft)
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || 'Save failed');
+
+        document.getElementById('saveGitHubBtn').style.display = 'none';
+        setStatus(`Saved ${activeDraft.ticker}.html! GitHub Pages will update in ~30–60s.`);
+        setTimeout(loadReports, 3000);
+      } catch (e) {
+        setStatus('Save error: ' + e.message);
+      }
+    }
+
+    function toggleManual() {
+      const box = document.getElementById('manualBox');
+      box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function previewAndSaveManual() {
+      const ticker = document.getElementById('mTicker').value.toUpperCase().trim();
+      const verdict = document.getElementById('mVerdict').value.trim() || 'WATCH';
+      const html = document.getElementById('mHtml').value;
+      if (!ticker || !html) return setStatus('Ticker and HTML are required.');
+
+      activeDraft = { ticker, verdict, html };
+      document.getElementById('viewerTitle').textContent = `${ticker} — Manual Upload Preview`;
+      document.getElementById('deckFrame').srcdoc = html;
+      document.getElementById('saveGitHubBtn').style.display = 'block';
+      setStatus(`Previewing ${ticker}. Click "Save Report to GitHub" above.`);
+    }
+
+    function setStatus(msg) {
+      document.getElementById('status').textContent = msg;
+    }
+
+    loadReports();
+  </script>
+</body>
+</html>
