@@ -1,5 +1,11 @@
 [
   {
+    "ticker": "NVDA",
+    "file": "NVDA.html",
+    "verdict": "AI DRAFT",
+    "updated": "2026-12-24"
+  },
+  {
     "ticker": "AMZN",
     "file": "AMZN.html",
     "verdict": "AI DRAFT",
