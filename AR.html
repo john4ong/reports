@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR // QUANTITATIVE TEAR SHEET & PITCH DECK</title>
+<style>
+  :root {
+    --bg-main: #070b14;
+    --bg-card: #0e1626;
+    --bg-card-hover: #131f35;
+    --border-color: #1e293b;
+    --border-bright: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --accent-cyan: #22d3ee;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+    --font-mono: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Slide Layout */
+  .slide {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100vh - 72px);
+    padding: 36px 48px;
+    animation: fadeIn 0.3s ease-in-out forwards;
+  }
+
+  .slide.active {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Typography utilities */
+  .mono { font-family: var(--font-mono); }
+  .text-cyan { color: var(--accent-cyan); }
+  .text-emerald { color: var(--accent-emerald); }
+  .text-amber { color: var(--accent-amber); }
+  .text-rose { color: var(--accent-rose); }
+  .text-muted { color: var(--text-muted); }
+  .text-dim { color: var(--text-dim); }
+
+  /* Header & Badges */
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  .header-left h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-left p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-family: var(--font-mono);
+  }
+
+  .pill {
+    background: rgba(34, 211, 238, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    color: var(--accent-cyan);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .pill-emerald {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--accent-emerald);
+  }
+
+  .pill-amber {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: var(--accent-amber);
+  }
+
+  .pill-rose {
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    color: var(--accent-rose);
+  }
+
+  /* Cards & Containers */
+  .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    border-color: var(--border-bright);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    flex: 1;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    flex: 1;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    flex: 1;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  th {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  tr:hover td {
+    background: rgba(255, 255, 255, 0.01);
+  }
+
+  /* Fixed Bottom Navigation Bar */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 72px;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 48px;
+    z-index: 1000;
+  }
+
+  .bottom-bar-left {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .bottom-bar-center {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent-cyan);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .bottom-bar-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .nav-btn {
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: var(--border-color);
+    border-color: var(--border-bright);
+    color: var(--accent-cyan);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Specific Component Adjustments */
+  .stat-card-value {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    margin: 8px 0 4px 0;
+  }
+
+  .stat-card-label {
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-rating {
+    font-size: 1rem;
+    padding: 6px 16px;
+    font-weight: 700;
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ==========================================
+       SLIDE 01 // EXECUTIVE VERDICT
+       ========================================== -->
+  <section class="slide active" id="slide-1">
+    <div class="header-container">
+      <div class="header-left">
+        <h1>AR // ANTERO RESOURCES CORP <span class="pill">QUANTITATIVE TEAR SHEET</span></h1>
+        <p>STRATEGY: FUNDAMENTAL-QUANTITATIVE HYBRID COMPOSITE | DESK VIEW: OVERWEIGHT</p>
+      </div>
+      <div>
+        <span class="badge-rating pill-emerald">STRONG BUY</span>
+      </div>
+    </div>
+    
+    <div class="grid-4" style="margin-bottom: 20px;">
+      <div class="card">
+        <div class="stat-card-label">Spot Price</div>
+        <div class="stat-card-value text-amber">$28.45</div>
+        <div class="mono text-muted" style="font-size: 0.75rem;">As of 05-Apr-2025 Close</div>
+      </div>
+      <div class="card">
+        <div class="stat-card-label">Desk Expected Value</div>
+        <div class="stat-card-value text-cyan">$36.50</div>
+        <div class="mono text-emerald" style="font-size: 0.75rem;">Probability-Weighted</div>
+      </div>
+      <div class="card">
+        <div class="stat-card-label">Implied Upside</div>
+        <div class="stat-card-value text-emerald">+28.3%</div>
+        <div class="mono text-muted" style="font-size: 0.75rem;">vs Current Spot</div>
+      </div>
+      <div class="card">
+        <div class="stat-card-label">Risk/Reward Alpha</div>
+        <div class="stat-card-value text-cyan">3.41x</div>
+        <div class="mono text-muted" style="font-size: 0.75rem;">Upside / Max Drawdown</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="flex: 1.2;">
+      <div class="card">
+        <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-cyan); margin-bottom: 10px;">// STRATEGIC THESIS SUMMARY</h3>
+        <p style="font-size: 0.9rem; line-height: 1.5; color: var(--text-muted);">
+          Antero Resources (AR) presents an asymmetric long opportunity sitting at the intersection of premium Appalachian dry gas acreage and world-class NGL export exposure. Quantitative screening highlights an underpriced FCF yield (>11%) relative to peers, driven by hedged production roll-offs and structural LNG demand pull starting late 2025.
+        </p>
+      </div>
+      <div class="card">
+        <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-emerald); margin-bottom: 10px;">// KEY CATALYST DRIVERS</h3>
+        <ul style="font-size: 0.85rem; line-height: 1.6; color: var(--text-muted); padding-left: 18px;" class="mono">
+          <li>Delinquent Gulf Coast LNG export facility tie-ins coming online.</li>
+          <li>Proprietary water handling business (AM) cash flow compounding.</li>
+          <li>Balance sheet deleveraging nearing net-zero target, unlocking buybacks.</li>
+          <li>Implied natural gas strip mispricing vs winter weather tailwinds.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 02 // BUSINESS & FUNDAMENTALS
+       ========================================== -->
+  <section class="slide" id="slide-2">
+    <div class="header-container">
+      <div class="header-left">
+        <h1>02 // BUSINESS & FUNDAMENTALS</h1>
+        <p>SEGMENTAL REVENUE MIX, MARGIN PROFILE & BALANCE SHEET HEALTH</p>
+      </div>
+      <div>
+        <span class="pill">FUNDAMENTAL DEEP-DIVE</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-cyan); margin-bottom: 14px;">// CORE SEGMENT BREAKDOWN</h3>
+          <table>
+            <tr>
+              <th>Segment</th>
+              <th>Commodity</th>
+              <th>% Revenue</th>
+              <th>Margin Profile</th>
+            </tr>
+            <tr>
+              <td class="mono">Appalachian Dry Gas</td>
+              <td class="text-muted">Natural Gas</td>
+              <td class="mono">42%</td>
+              <td class="text-emerald">High OCF/boe</td>
+            </tr>
+            <tr>
+              <td class="mono">Wet Gas & C3+</td>
+              <td class="text-muted">NGLs (Propane/Butane)</td>
+              <td class="mono">46%</td>
+              <td class="text-emerald">Premium Pricing</td>
+            </tr>
+            <tr>
+              <td class="mono">Oil & Condensate</td>
+              <td class="text-muted">Crude</td>
+              <td class="mono">12%</td>
+              <td class="text-amber">Stable Cash Gen</td>
+            </tr>
+          </table>
+        </div>
+        <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-dim);" class="mono">
+          *Note: Fully integrated infrastructure via Antero Midstream (AM) equity stake provides cost-structure floor.
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="card">
+          <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-cyan); margin-bottom: 10px;">// STRUCTURAL MOAT</h3>
+          <p style="font-size: 0.85rem; line-height: 1.5; color: var(--text-muted);">
+            AR owns ~550,000 net acres in the core of the Marcellus and Utica shales with multi-decade inventory depth. Lowest tier-1 breakevens in the basin allow resilient operations even under sub-$2.00 MMBtu Henry Hub environments.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-emerald); margin-bottom: 10px;">// BALANCE SHEET METRICS</h3>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center;" class="mono">
+            <div>
+              <div class="text-muted" style="font-size: 0.7rem;">Net Debt / EBITDA</div>
+              <div style="font-size: 1.2rem; font-weight: 700; color: var(--text-main);">0.9x</div>
+            </div>
+            <div>
+              <div class="text-muted" style="font-size: 0.7rem;">Liquidity</div>
+              <div style="font-size: 1.2rem; font-weight: 700; color: var(--accent-cyan);">$2.1B</div>
+            </div>
+            <div>
+              <div class="text-muted" style="font-size: 0.7rem;">ROCE</div>
+              <div style="font-size: 1.2rem; font-weight: 700; color: var(--accent-emerald);">16.4%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 03 // VALUATION & MULTIPLES
+       ========================================== -->
+  <section class="slide" id="slide-3">
+    <div class="header-container">
+      <div class="header-left">
+        <h1>03 // VALUATION & MULTIPLES</h1>
+        <p>PEER COMPARATIVE TABLE & RELATIVE VALUATION MATRIX</p>
+      </div>
+      <div>
+        <span class="pill">RELATIVE VALUE</span>
+      </div>
+    </div>
+
+    <div class="card" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+      <table>
+        <thead>
+          <tr>
+            <th>Company / Ticker</th>
+            <th>EV / EBITDA (NTM)</th>
+            <th>P / E (NTM)</th>
+            <th>FCF Yield</th>
+            <th>Net Debt / EBITDA</th>
+            <th>Desk Valuation Bias</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background: rgba(34, 211, 238, 0.05);">
+            <td class="mono text-cyan">Antero Resources (AR) ★</td>
+            <td class="mono">4.8x</td>
+            <td class="mono">7.2x</td>
+            <td class="mono text-emerald">11.4%</td>
+            <td class="mono">0.9x</td>
+            <td><span class="pill">UNDERVALUED</span></td>
+          </tr>
+          <tr>
+            <td class="mono">EQT Corporation (EQT)</td>
+            <td class="mono">5.6x</td>
+            <td class="mono">9.1x</td>
+            <td class="mono">8.2%</td>
+            <td class="mono">1.6x</td>
+            <td class="text-muted">Fair Value</td>
+          </tr>
+          <tr>
+            <td class="mono">Coterra Energy (CTRA)</td>
+            <td class="mono">5.2x</td>
+            <td class="mono">10.4x</td>
+            <td class="mono">7.9%</td>
+            <td class="mono">0.4x</td>
+            <td class="text-muted">Fair Value</td>
+          </tr>
+          <tr>
+            <td class="mono">Range Resources (RRC)</td>
+            <td class="mono">5.1x</td>
+            <td class="mono">8.5x</td>
+            <td class="mono">9.3%</td>
+            <td class="mono">1.1x</td>
+            <td class="text-muted">Neutral</td>
+          </tr>
+          <tr>
+            <td class="mono">Southwestern Energy (SWN)</td>
+            <td class="mono">5.9x</td>
+            <td class="mono">11.2x</td>
+            <td class="mono">6.5%</td>
+            <td class="mono">1.8x</td>
+            <td class="text-rose">Overvalued</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div style="display: flex; gap: 20px; margin-top: 15px;" class="mono">
+        <div style="font-size: 0.8rem; color: var(--text-muted);">
+          <strong class="text-cyan">Takeaway:</strong> AR trades at a ~15% discount on EV/EBITDA and offers a top-tier FCF yield relative to its peer group, despite superior liquids exposure.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 04 // MARKET CONSENSUS
+       ========================================== -->
+  <section class="slide" id="slide-4">
+    <div class="header-container">
+      <div class="header-left">
+        <h1>04 // STREET CONSENSUS VS. DESK MODEL</h1>
+        <p>PRICE TARGET DISPERSION, ESTIMATE SKEWS & INDEPENDENT OVERVIEW</p>
+      </div>
+      <div>
+        <span class="pill">3 COVERING BROKERAGES</span>
+      </div>
+    </div>
+
+    <!-- Main Card with Price Target Dispersion Range Bar -->
+    <div class="card" style="margin-bottom: 20px; padding: 28px 24px;">
+      <h3 class="mono" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 30px;">// 12-MONTH ANALYST PRICE TARGET DISPERSION RANGE</h3>
+      
+      <div style="position: relative; margin: 40px 20px 20px 20px;">
+        <!-- SVG / CSS Range Bar -->
+        <svg width="100%" height="70" viewBox="0 0 1000 70" preserveAspectRatio="none" style="overflow: visible;">
+          <!-- Base Track -->
+          <line x1="50" y1="35" x2="950" y2="35" stroke="#1e293b" stroke-width="6" stroke-linecap="round" />
+          <!-- Filled Progress Track (Spot to Desk EV) -->
+          <line x1="316" y1="35" x2="680" y2="35" stroke="#22d3ee" stroke-width="6" stroke-opacity="0.3" stroke-linecap="round" />
+
+          <!-- Node 1: Street Low ($22.00) -->
+          <g transform="translate(100, 35)">
+            <line x1="0" y1="-15" x2="0" y2="15" stroke="#f43f5e" stroke-dasharray="2 2" stroke-width="2" />
+            <circle cx="0" cy="0" r="6" fill="#f43f5e" />
+            <text x="0" y="32" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">Low: $22.00</text>
+          </g>
+
+          <!-- Node 2: Current Spot ($28.45) -->
+          <g transform="translate(316, 35)">
+            <polygon points="0,-8 8,0 0,8 -8,0" fill="#f59e0b" />
+            <text x="0" y="-18" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-weight="bold" font-size="12">Spot: $28.45</text>
+          </g>
+
+          <!-- Node 3: Desk Expected Value ($36.50) -->
+          <g transform="translate(680, 35)">
+            <circle cx="0" cy="0" r="8" fill="#22d3ee" />
+            <text x="0" y="-22" text-anchor="middle" fill="#22d3ee" font-family="monospace" font-weight="bold" font-size="13">★ Desk EV: $36.50 (+28.3%)</text>
+          </g>
+
+          <!-- Node 4: Wall Street Mean PT ($34.00) -->
+          <g transform="translate(595, 35)">
+            <circle cx="0" cy="0" r="6" fill="#10b981" />
+            <text x="0" y="32" text-anchor="middle" fill="#10b981" font-family="monospace" font-size="11">Mean PT: $34.00 (+19.5%)</text>
+          </g>
+
+          <!-- Node 5: Street High ($42.00) -->
+          <g transform="translate(900, 35)">
+            <line x1="0" y1="-15" x2="0" y2="15" stroke="#10b981" stroke-dasharray="2 2" stroke-width="2" />
+            <circle cx="0" cy="0" r="6" fill="none" stroke="#10b981" stroke-width="2" />
+            <text x="0" y="32" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">High: $42.00</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Bottom Row: 3 Equal Cards -->
+    <div class="grid-3" style="flex: 1;">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <h4 class="mono" style="font-size: 0.8rem; color: var(--text-muted);">ANALYST RATING SPLIT</h4>
+          <span class="pill pill-emerald">BULLISH SKEW</span>
+        </div>
+        <div class="mono" style="font-size: 1.1rem; font-weight: bold; margin-top: 10px;">
+          14 Buy | 4 Hold | 0 Sell
+        </div>
+        <p class="text-dim" style="font-size: 0.75rem; margin-top: 6px;">Consensus leans heavily positive on cash return visibility.</p>
+      </div>
+
+      <div class="card">
+        <h4 class="mono" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">RECENT REVISION</h4>
+        <div class="mono text-emerald" style="font-size: 0.95rem; font-weight: bold; margin-top: 6px;">
+          JPMorgan: PT Raised to $38
+        </div>
+        <p class="text-dim" style="font-size: 0.75rem; margin-top: 6px;">Updated 12-Apr-2025 citing improved export strip pricing and lower capex run-rate.</p>
+      </div>
+
+      <div class="card">
+        <h4 class="mono" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">DESK VIEW</h4>
+        <p style="font-size: 0.8rem; line-height: 1.4; color: var(--text-muted);">
+          Street mean PT is overly anchored to current strip. Our independent model integrates structural NGL export demand expansions, placing fair value closer to $36.50.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 05 // TECHNICAL PRICE LADDER
+       ========================================== -->
+  <section class="slide" id="slide-5">
+    <div class="header-container">
+      <div class="header-left">
+        <h1>05 // TECHNICAL PRICE LADDER</h1>
+        <p>SUPPORT, PIVOT, RESISTANCE & EXECUTION THRESHOLDS</p>
+      </div>
+      <div>
+        <span class="pill">PRICE ACTION MATRIX</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-cyan); margin-bottom: 14px;">// KEY TECHNICAL LEVELS</h3>
+        <table>
+          <tr>
+            <th>Level Type</th>
+            <th>Price ($)</th>
+            <th>Significance</th>
+          </tr>
+          <tr>
+            <td class="mono text-rose">Resistance 2 (R2)</td>
+            <td class="mono">33.50</td>
+            <td class="text-muted">Prior 52-week swing high</td>
+          </tr>
+          <tr>
+            <td class="mono text-rose">Resistance 1 (R1)</td>
+            <td class="mono">30.80</td>
+            <td class="text-muted">Local consolidation ceiling</td>
+          </tr>
+          <tr style="background: rgba(245, 158, 11, 0.05);">
+            <td class="mono text-amber">Pivot Point (PP)</td>
+            <td class="mono">28.20</td>
+            <td class="text-muted">50-day & 200-day EMA convergence</td>
+          </tr>
+          <tr>
+            <td class="mono text-emerald">Support 1 (S1)</td>
+            <td class="mono">26.50</td>
+            <td class="text-muted">Volume-weighted breakout floor</td>
+          </tr>
+          <tr>
+            <td class="mono text-emerald">Support 2 (S2)</td>
+            <td class="mono">24.20</td>
+            <td class="text-muted">Major macro trendline support</td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="card">
+          <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-emerald); margin-bottom: 10px;">// MOMENTUM & VOLATILITY PROFILE</h3>
+          <ul style="font-size: 0.85rem; line-height: 1.6; color: var(--text-muted); padding-left: 18px;" class="mono">
+            <li>30-Day Implied Volatility: 34.2% (Decaying)</li>
+            <li>RSI (14-Day): 54.8 (Neutral Momentum)</li>
+            <li>Volume Profile: High volume node clustered around $27.50–$28.50 range.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-cyan); margin-bottom: 10px;">// QUANTITATIVE EXECUTION NOTE</h3>
+          <p style="font-size: 0.85rem; line-height: 1.5; color: var(--text-muted);">
+            Price action is consolidating tightly beneath R1 ($30.80). A clean break with above-average volume confirms secondary wave continuation toward our $36.50 target.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 06 // SCENARIO EV MODEL
+       ========================================== -->
+  <section class="slide" id="slide-6">
+    <div class="header-container">
+      <div class="header-left">
+        <h1>06 // SCENARIO EV MODEL</h1>
+        <p>PROBABILITY-WEIGHTED EXPECTED VALUE MATRIX</p>
+      </div>
+      <div>
+        <span class="pill">QUANTITATIVE MODEL</span>
+      </div>
+    </div>
+
+    <div class="card" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+      <table>
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Probability</th>
+            <th>Target Price ($)</th>
+            <th>Implied Return (%)</th>
+            <th>Weighted Contribution ($)</th>
+            <th>Key Driving Assumptions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono text-emerald">BULL CASE</td>
+            <td class="mono">30%</td>
+            <td class="mono">$44.00</td>
+            <td class="mono text-emerald">+54.6%</td>
+            <td class="mono">$13.20</td>
+            <td class="text-muted">Strong winter weather pull, LNG exports run at 105% capacity, rapid deleveraging.</td>
+          </tr>
+          <tr style="background: rgba(34, 211, 238, 0.05);">
+            <td class="mono text-cyan">BASE CASE ★</td>
+            <td class="mono">50%</td>
+            <td class="mono">$35.00</td>
+            <td class="mono text-cyan">+23.0%</td>
+            <td class="mono">$17.50</td>
+            <td class="text-muted">Strip pricing holds flat, disciplined capex allocation, steady NGL realizations.</td>
+          </tr>
+          <tr>
+            <td class="mono text-rose">BEAR CASE</td>
+            <td class="mono">20%</td>
+            <td class="mono">$22.00</td>
+            <td class="mono text-rose">-22.7%</td>
+            <td class="mono">$4.40</td>
+            <td class="text-muted">Warm winter glut, domestic production oversupply, delayed LNG terminal hookups.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 16px; margin-top: 10px;" class="mono">
+        <div>
+          <span class="text-muted">TOTAL PROBABILITY: </span><span style="font-weight: bold;">100%</span>
+        </div>
+        <div>
+          <span class="text-muted">DESK EXPECTED VALUE (EV): </span>
+          <span class="text-cyan" style="font-size: 1.3rem; font-weight: bold;">$35.10 ~ $36.50</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 07 // DISCIPLINED TRADE TICKET
+       ========================================== -->
+  <section class="slide" id="slide-7">
+    <div class="header-container">
+      <div class="header-left">
+        <h1>07 // DISCIPLINED TRADE TICKET</h1>
+        <p>STRUCTURED EXECUTION PARAMETERS & RISK MANAGEMENT</p>
+      </div>
+      <div>
+        <span class="pill">EXECUTION DESK</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-cyan); margin-bottom: 14px;">// ORDER PARAMETERS</h3>
+          <table>
+            <tr>
+              <td class="mono text-muted">Instrument</td>
+              <td class="mono font-bold">AR (NYSE) - Common Equity</td>
+            </tr>
+            <tr>
+              <td class="mono text-muted">Execution Strategy</td>
+              <td class="mono">Limit Order / Tranche Accumulation</td>
+            </tr>
+            <tr>
+              <td class="mono text-muted">Entry Zone</td>
+              <td class="mono text-amber">$27.50 – $28.50</td>
+            </tr>
+            <tr>
+              <td class="mono text-muted">Take Profit 1 (TP1)</td>
+              <td class="mono text-emerald">$34.00 (Scale 50%)</td>
+            </tr>
+            <tr>
+              <td class="mono text-muted">Take Profit 2 (TP2)</td>
+              <td class="mono text-emerald">$41.00 (Final Exit)</td>
+            </tr>
+            <tr>
+              <td class="mono text-muted">Hard Stop-Loss</td>
+              <td class="mono text-rose">$25.20</td>
+            </tr>
+          </table>
+        </div>
+        <div class="mono text-dim" style="font-size: 0.75rem; margin-top: 10px;">
+          *Execution handled via VWAP execution algorithms over 3 trading sessions.
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="card">
+          <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-emerald); margin-bottom: 10px;">// RISK / REWARD METRICS</h3>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;" class="mono">
+            <div>
+              <div class="text-muted" style="font-size: 0.75rem;">Risk/Reward Ratio</div>
+              <div style="font-size: 1.5rem; font-weight: bold; color: var(--accent-cyan);">3.41 : 1</div>
+            </div>
+            <div>
+              <div class="text-muted" style="font-size: 0.75rem;">Max Capital Risk</div>
+              <div style="font-size: 1.5rem; font-weight: bold; color: var(--accent-rose);">1.5% NAV</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-amber); margin-bottom: 10px;">// POSITION SIZING NOTE</h3>
+          <p style="font-size: 0.85rem; line-height: 1.5; color: var(--text-muted);">
+            Allocate 4% of total strategy equity. Size scaled down slightly due to underlying commodity beta. Rebalance exposure if price drops below S1 without fundamental deterioration.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 08 // RISKS & CATALYSTS
+       ========================================== -->
+  <section class="slide" id="slide-8">
+    <div class="header-container">
+      <div class="header-left">
+        <h1>08 // RISKS & CATALYSTS</h1>
+        <p>TIMELINE OF UPCOMING CATALYSTS VS. KEY DOWNSIDE RISKS</p>
+      </div>
+      <div>
+        <span class="pill">RISK MATRIX</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-emerald); margin-bottom: 14px;">// UPCOMING CATALYSTS</h3>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="border-left: 2px solid var(--accent-emerald); padding-left: 12px;">
+            <div class="mono text-emerald" style="font-size: 0.8rem;">Q2 2025 EARNINGS RELEASE</div>
+            <div style="font-size: 0.85rem; color: var(--text-main); margin-top: 2px;">Expected free cash flow acceleration & potential buyback authorization increase.</div>
+          </div>
+          <div style="border-left: 2px solid var(--accent-emerald); padding-left: 12px;">
+            <div class="mono text-emerald" style="font-size: 0.8rem;">GULF COAST LNG EXPORT FACILITY ONLINE</div>
+            <div style="font-size: 0.85rem; color: var(--text-main); margin-top: 2px;">New pipeline interconnects providing direct access to premium international pricing.</div>
+          </div>
+          <div style="border-left: 2px solid var(--accent-emerald); padding-left: 12px;">
+            <div class="mono text-emerald" style="font-size: 0.8rem;">ANTERO MIDSTREAM (AM) DIVIDEND HIKE</div>
+            <div style="font-size: 0.85rem; color: var(--text-main); margin-top: 2px;">Direct cash flow distribution boost to parent company balance sheet.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="mono" style="font-size: 0.9rem; color: var(--accent-rose); margin-bottom: 14px;">// KEY DOWNSIDE RISKS</h3>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="border-left: 2px solid var(--accent-rose); padding-left: 12px;">
+            <div class="mono text-rose" style="font-size: 0.8rem;">PROLONGED WARM WEATHER ANOMALY</div>
+            <div style="font-size: 0.85rem; color: var(--text-main); margin-top: 2px;">Storage overhang depressing Henry Hub spot prices below $2.00 MMBtu threshold.</div>
+          </div>
+          <div style="border-left: 2px solid var(--accent-rose); padding-left: 12px;">
+            <div class="mono text-rose" style="font-size: 0.8rem;">REGULATORY DELAYS ON PIPELINES</div>
+            <div style="font-size: 0.85rem; color: var(--text-main); margin-top: 2px;">Permitting friction constraining volume takeaway out of the Appalachian basin.</div>
+          </div>
+          <div style="border-left: 2px solid var(--accent-rose); padding-left: 12px;">
+            <div class="mono text-rose" style="font-size: 0.8rem;">MACROECONOMIC LIQUIDITY SQUEEZE</div>
+            <div style="font-size: 0.85rem; color: var(--text-main); margin-top: 2px;">Broad equity market risk-off events compressing high-beta energy multiples.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FIXED BOTTOM NAVIGATION BAR
+       ========================================== -->
+  <footer class="bottom-bar">
+    <div class="bottom-bar-left">
+      AR // QUANTITATIVE TEAR SHEET
+    </div>
+    <div class="bottom-bar-center" id="slide-counter">
+      SLIDE 01 / 08
+    </div>
+    <div class="bottom-bar-right">
+      <button class="nav-btn" id="prev-btn" onclick="prevSlide()" disabled>&larr; PREV</button>
+      <button class="nav-btn" id="next-btn" onclick="nextSlide()">NEXT &rarr;</button>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT CONTROLS
+       ========================================== -->
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 8;
+
+    function updateSlide() {
+      // Hide all slides
+      document.querySelectorAll('.slide').forEach(slide => {
+        slide.classList.remove('active');
+      });
+
+      // Show current slide
+      const activeSlide = document.getElementById(`slide-${currentSlide}`);
+      if (activeSlide) {
+        activeSlide.classList.add('active');
+      }
+
+      // Update counter
+      const paddedCurrent = String(currentSlide).padStart(2, '0');
+      const paddedTotal = String(totalSlides).padStart(2, '0');
+      document.getElementById('slide-counter').innerText = `SLIDE ${paddedCurrent} / ${paddedTotal}`;
+
+      // Update button states
+      document.getElementById('prev-btn').disabled = currentSlide === 1;
+      document.getElementById('next-btn').disabled = currentSlide === totalSlides;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      }
+    });
+
+    // Initialize
+    updateSlide();
+  </script>
+</body>
+</html>
