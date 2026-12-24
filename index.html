@@ -81,7 +81,7 @@
 
     async function loadReports() {
       try {
-        const res = await fetch('./reports.json?t=' + Date.now());
+        const res = await fetch(`./reports.json?t=${Date.now()}`, { cache: "no-store" });
         reports = await res.json();
         renderWatchlist(reports);
       } catch (e) {
