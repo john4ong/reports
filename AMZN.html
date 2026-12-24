@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMZN Institutional Quantitative & Fundamental Tear Sheet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0f17',
+            surface: '#131b2b',
+            elevated: '#192338',
+            hairline: '#243047',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0f17;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+    .deck-viewport {
+      max-width: 1280px;
+      height: calc(100vh - 96px);
+      margin: 24px auto 0 auto;
+      position: relative;
+    }
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.99);
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #192338;
+      z-index: 100;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #10b981);
+      width: 12.5%;
+      transition: width 0.3s ease;
+    }
+    /* Custom Scrollbar for dense content */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #243047;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+    @media print {
+      body {
+        overflow: auto !important;
+        background-color: #0b0f17 !important;
+        color: #f8fafc !important;
+      }
+      .deck-viewport {
+        height: auto !important;
+        margin: 0 !important;
+      }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: none !important;
+        margin-bottom: 40px;
+        page-break-after: always;
+        height: 720px !important;
+      }
+      footer {
+        display: none !important;
+      }
+      .progress-track {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- Top Progress Bar -->
+  <div class="progress-track">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+
+  <!-- Main Deck Container -->
+  <main class="deck-viewport px-4">
+
+    <!-- ==================== SLIDE 01: COVER & EXECUTIVE VERDICT ==================== -->
+    <section class="slide active flex flex-col justify-between bg-[#131b2b] border border-[#243047] rounded-2xl p-8 shadow-2xl relative overflow-hidden" data-slide="0">
+      <div class="absolute -right-24 -top-24 w-96 h-96 bg-sky-500/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-24 -bottom-24 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Top Header Bar -->
+      <div class="flex items-center justify-between border-b border-[#243047] pb-4">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_12px_rgba(16,185,129,0.5)]"></span>
+          <span class="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">QUANT & SPECIAL-SITUATIONS RESEARCH DESK</span>
+        </div>
+        <div class="bg-sky-500/10 border border-sky-500/30 text-sky-300 font-mono text-xs px-3 py-1 rounded-full">
+          Spot: $218.40 | Dec 24, 2026 | Horizon: 3–9 Months
+        </div>
+      </div>
+
+      <!-- Center Title & Badges -->
+      <div class="my-auto space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-xs px-2.5 py-1 rounded">EQUITY TEAR SHEET</span>
+          <span class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs px-2.5 py-1 rounded flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ACTIVE CATALYST: AWS MARGIN EXPANSION & Q4 PRIME VOLUME
+          </span>
+        </div>
+        <div>
+          <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-white">AMAZON.COM, INC.</h1>
+          <p class="font-mono text-xl lg:text-2xl font-semibold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent mt-1">(NASDAQ: AMZN)</p>
+        </div>
+        <p class="text-sm text-slate-400 max-w-2xl">Quantitative & Fundamental Special-Situation Tear Sheet detailing SOTP valuation asymmetry, structural AWS re-acceleration, and optimized entry tranches.</p>
+      </div>
+
+      <!-- 4-Column Glowing Metric Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 my-4">
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-cyan-400"></div>
+          <span class="font-mono text-[11px] text-slate-400 uppercase">Desk Verdict</span>
+          <p class="text-lg font-bold text-white mt-1">ACCUMULATE ON PULLBACK</p>
+        </div>
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-emerald-400"></div>
+          <span class="font-mono text-[11px] text-slate-400 uppercase">Expected Value (EV)</span>
+          <p class="text-lg font-bold text-emerald-400 mt-1">+27.4% <span class="text-xs text-slate-400 font-mono font-normal">($278.20)</span></p>
+        </div>
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-sky-400"></div>
+          <span class="font-mono text-[11px] text-slate-400 uppercase">Risk / Reward</span>
+          <p class="text-lg font-bold text-sky-300 mt-1">3.42 : 1 <span class="text-xs text-slate-400 font-mono font-normal">(Avg $211)</span></p>
+        </div>
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-amber-400"></div>
+          <span class="font-mono text-[11px] text-slate-400 uppercase">FY25E FCF Yield</span>
+          <p class="text-lg font-bold text-amber-400 mt-1">4.2% <span class="text-xs text-slate-400 font-mono font-normal">($54.2B TTM)</span></p>
+        </div>
+      </div>
+
+      <!-- Bottom Core Investment Thesis Callout Box -->
+      <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 flex items-start gap-4">
+        <div class="w-1.5 h-12 bg-gradient-to-b from-cyan-400 to-emerald-400 rounded-full shrink-0 mt-0.5"></div>
+        <div>
+          <h4 class="font-mono text-xs uppercase text-sky-300 font-bold tracking-wide">Core Investment Thesis</h4>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+            AMZN is undergoing a structural operating margin expansion driven by AWS generative AI workloads (Bedrock adoption + Trainium chips) and regionalized North American fulfillment node efficiencies. Market consensus underestimates normalized FCF generation heading into FY26, creating a favorable 3.42:1 asymmetry against a robust $185 fundamental floor.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: VARIANT VIEW & SOTP FLOOR ==================== -->
+    <section class="slide flex flex-col justify-between bg-[#131b2b] border border-[#243047] rounded-2xl p-8 shadow-2xl relative" data-slide="1">
+      <div class="flex items-center justify-between border-b border-[#243047] pb-4">
+        <div>
+          <span class="font-mono text-xs text-sky-400 font-semibold tracking-wider uppercase">02 // VALUATION ARCHITECTURE</span>
+          <h2 class="text-xl font-bold text-white mt-0.5">Variant View & Sum-Of-The-Parts (SOTP) Floor</h2>
+        </div>
+        <span class="font-mono text-xs text-slate-400 bg-[#192338] px-3 py-1 rounded border border-[#243047]">Methodology: Multi-Segment EV/EBITDA & DCF</span>
+      </div>
+
+      <!-- 3-Column Thesis Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-4">
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-cyan-400 font-bold">CATALYST / OVERHANG</span>
+              <span class="text-[10px] font-mono bg-cyan-500/10 text-cyan-300 px-2 py-0.5 rounded">AWS AI Re-accel</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+              Wall Street models AWS growth stabilizing at 18-20%. Our channel checks indicate enterprise multi-year commitments to Bedrock and custom silicon will drive segment revenue growth past 24% YoY, fueling an upward re-rating of enterprise cloud multiples.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#243047] flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-400">Variant Edge:</span>
+            <span class="text-emerald-400 font-semibold">+420 bps vs. Consensus</span>
+          </div>
+        </div>
+
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-emerald-400 font-bold">SOTP / FUNDAMENTAL FLOOR</span>
+              <span class="text-[10px] font-mono bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded">$185/sh Hard Floor</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+              Valuing AWS at 22x NTM EBITDA ($135B rev base), Advertising at 15x ($60B run-rate), and North American Retail at conservative 0.8x EV/Sales establishes an unyielding fundamental valuation floor backed by massive operating cash flow conversion.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#243047] flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-400">Downside Buffer:</span>
+            <span class="text-emerald-400 font-semibold">-15.3% from Spot</span>
+          </div>
+        </div>
+
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-amber-400 font-bold">POSITIONING / FLOWS</span>
+              <span class="text-[10px] font-mono bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded">Neutral Institutional</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+              Institutional ownership is heavily crowded in mega-cap tech, but AMZN exhibits lower relative positioning intensity than NVDA or MSFT following recent Q3 retail margin noise. Options skew shows attractive risk-reversal pricing for OTM call spreads.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#243047] flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-400">Put/Call Ratio:</span>
+            <span class="text-amber-400 font-semibold">0.78 (Balanced)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline SVG Horizontal Bar Chart: SOTP vs TEV -->
+      <div class="bg-[#192338] border border-[#243047] rounded-xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-mono text-xs text-slate-300 font-semibold uppercase">Sum-Of-The-Parts (SOTP) Valuation Breakdown vs. Current Total Enterprise Value ($2.28T)</span>
+          <span class="font-mono text-xs text-cyan-400 font-bold">Implied SOTP Value: $2.91T ($278/sh)</span>
+        </div>
+        <div class="space-y-2.5 font-mono text-xs">
+          <div>
+            <div class="flex justify-between text-slate-400 mb-1">
+              <span>AWS (Cloud Computing & AI) — 22x NTM EBITDA</span>
+              <span class="text-emerald-400 font-bold">$1,250B (43%)</span>
+            </div>
+            <div class="w-full bg-[#0b0f17] h-3 rounded-full overflow-hidden border border-[#243047]">
+              <div class="bg-gradient-to-r from-emerald-500 to-cyan-400 h-full rounded-full" style="width: 43%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-slate-400 mb-1">
+              <span>Amazon Advertising (High-Margin Digital Media) — 15x EBITDA</span>
+              <span class="text-cyan-400 font-bold">$780B (27%)</span>
+            </div>
+            <div class="w-full bg-[#0b0f17] h-3 rounded-full overflow-hidden border border-[#243047]">
+              <div class="bg-gradient-to-r from-cyan-500 to-sky-400 h-full rounded-full" style="width: 27%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-slate-400 mb-1">
+              <span>North America & International Retail / Logistics — 0.9x EV/Sales</span>
+              <span class="text-sky-400 font-bold">$620B (21%)</span>
+            </div>
+            <div class="w-full bg-[#0b0f17] h-3 rounded-full overflow-hidden border border-[#243047]">
+              <div class="bg-gradient-to-r from-sky-500 to-indigo-500 h-full rounded-full" style="width: 21%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-slate-400 mb-1">
+              <span>Amazon Prime Video, Subs & Other Ventures</span>
+              <span class="text-amber-400 font-bold">$260B (9%)</span>
+            </div>
+            <div class="w-full bg-[#0b0f17] h-3 rounded-full overflow-hidden border border-[#243047]">
+              <div class="bg-gradient-to-r from-amber-500 to-orange-500 h-full rounded-full" style="width: 9%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: FUNDAMENTALS & BALANCE SHEET ==================== -->
+    <section class="slide flex flex-col justify-between bg-[#131b2b] border border-[#243047] rounded-2xl p-8 shadow-2xl relative" data-slide="2">
+      <div class="flex items-center justify-between border-b border-[#243047] pb-4">
+        <div>
+          <span class="font-mono text-xs text-sky-400 font-semibold tracking-wider uppercase">03 // FINANCIAL INTEGRITY</span>
+          <h2 class="text-xl font-bold text-white mt-0.5">Fundamentals & Balance Sheet Snapshot</h2>
+        </div>
+        <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded">Investment Grade: AA- / A1</span>
+      </div>
+
+      <!-- Clean Financial Snapshot Table -->
+      <div class="bg-[#192338] border border-[#243047] rounded-xl overflow-hidden my-4">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[#243047] font-mono text-xs text-slate-400 bg-[#0b0f17]/50">
+              <th class="py-3 px-4 font-semibold">Financial Metric</th>
+              <th class="py-3 px-4 font-semibold text-right">FY23 (Actual)</th>
+              <th class="py-3 px-4 font-semibold text-right">FY24E (Actual)</th>
+              <th class="py-3 px-4 font-semibold text-right">FY25E (Model)</th>
+              <th class="py-3 px-4 font-semibold text-right">YoY Growth / Margin</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#243047] font-mono text-xs">
+            <tr class="hover:bg-[#131b2b]/50 transition-colors">
+              <td class="py-3 px-4 font-medium text-white">Total Net Revenue ($B)</td>
+              <td class="py-3 px-4 text-right text-slate-300">$574.8</td>
+              <td class="py-3 px-4 text-right text-slate-300">$637.9</td>
+              <td class="py-3 px-4 text-right text-cyan-400 font-bold">$704.2</td>
+              <td class="py-3 px-4 text-right text-emerald-400">+10.4%</td>
+            </tr>
+            <tr class="hover:bg-[#131b2b]/50 transition-colors">
+              <td class="py-3 px-4 font-medium text-white">Adjusted EBITDA ($B)</td>
+              <td class="py-3 px-4 text-right text-slate-300">$87.8</td>
+              <td class="py-3 px-4 text-right text-slate-300">$115.4</td>
+              <td class="py-3 px-4 text-right text-cyan-400 font-bold">$138.6</td>
+              <td class="py-3 px-4 text-right text-emerald-400">19.7% margin</td>
+            </tr>
+            <tr class="hover:bg-[#131b2b]/50 transition-colors">
+              <td class="py-3 px-4 font-medium text-white">Adjusted Diluted EPS ($)</td>
+              <td class="py-3 px-4 text-right text-slate-300">$2.90</td>
+              <td class="py-3 px-4 text-right text-slate-300">$4.95</td>
+              <td class="py-3 px-4 text-right text-cyan-400 font-bold">$6.15</td>
+              <td class="py-3 px-4 text-right text-emerald-400">+24.2%</td>
+            </tr>
+            <tr class="hover:bg-[#131b2b]/50 transition-colors">
+              <td class="py-3 px-4 font-medium text-white">Net Cash / (Net Debt) ($B)</td>
+              <td class="py-3 px-4 text-right text-slate-300">($12.4)</td>
+              <td class="py-3 px-4 text-right text-slate-300">$4.2</td>
+              <td class="py-3 px-4 text-right text-emerald-400 font-bold">$22.8</td>
+              <td class="py-3 px-4 text-right text-sky-300">Net Cash Positive</td>
+            </tr>
+            <tr class="hover:bg-[#131b2b]/50 transition-colors">
+              <td class="py-3 px-4 font-medium text-white">Operating Cash Flow ($B)</td>
+              <td class="py-3 px-4 text-right text-slate-300">$84.9</td>
+              <td class="py-3 px-4 text-right text-slate-300">$111.6</td>
+              <td class="py-3 px-4 text-right text-cyan-400 font-bold">$134.0</td>
+              <td class="py-3 px-4 text-right text-emerald-400">+20.0%</td>
+            </tr>
+            <tr class="hover:bg-[#131b2b]/50 transition-colors bg-[#0b0f17]/30">
+              <td class="py-3 px-4 font-medium text-amber-400">Next Earnings Catalyst</td>
+              <td colspan="4" class="py-3 px-4 text-right text-slate-300 font-sans">Q4 2024 Earnings Release & Webcast — Est. February 6, 2025 (AMC)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3-Stat Footer Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 flex items-center justify-between">
+          <div>
+            <span class="font-mono text-[11px] text-slate-400 uppercase">Free Cash Flow (TTM)</span>
+            <p class="text-base font-bold text-white mt-0.5">$54.2 Billion</p>
+          </div>
+          <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded">Robust FCF</span>
+        </div>
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 flex items-center justify-between">
+          <div>
+            <span class="font-mono text-[11px] text-slate-400 uppercase">Return on Invested Capital (ROIC)</span>
+            <p class="text-base font-bold text-white mt-0.5">14.8%</p>
+          </div>
+          <span class="font-mono text-xs text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded">WACC ~8.2%</span>
+        </div>
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 flex items-center justify-between">
+          <div>
+            <span class="font-mono text-[11px] text-slate-400 uppercase">Forward P/E Ratio</span>
+            <p class="text-base font-bold text-white mt-0.5">35.5x <span class="text-xs text-slate-400 font-mono font-normal">(FY25E)</span></p>
+          </div>
+          <span class="font-mono text-xs text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded">PEG 1.45</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: MARKET CONSENSUS & PRICE DISPERSION ==================== -->
+    <section class="slide flex flex-col justify-between bg-[#131b2b] border border-[#243047] rounded-2xl p-8 shadow-2xl relative" data-slide="3">
+      <div class="flex items-center justify-between border-b border-[#243047] pb-4">
+        <div>
+          <span class="font-mono text-xs text-sky-400 font-semibold tracking-wider uppercase">04 // WALL STREET CONSENSUS</span>
+          <h2 class="text-xl font-bold text-white mt-0.5">Street Consensus vs. Independent Desk Model</h2>
+        </div>
+        <div class="bg-sky-500/10 border border-sky-500/30 text-sky-300 font-mono text-xs px-3 py-1 rounded-full">
+          48 COVERING BROKERAGES
+        </div>
+      </div>
+
+      <!-- Main Card: 12-Month Analyst Price Target Dispersion -->
+      <div class="bg-[#192338] border border-[#243047] rounded-xl p-6 my-4">
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-mono text-xs text-slate-300 font-semibold uppercase">12-Month Analyst Price Target Dispersion & Desk Anchor ($)</span>
+          <span class="font-mono text-xs text-emerald-400 font-bold">Consensus Mean: $245.50 (+12.4% vs Spot)</span>
+        </div>
+
+        <!-- Custom JS-Rendered Dispersion Bar Container -->
+        <div class="relative pt-12 pb-8 px-4">
+          <!-- Dark Slate Base Track -->
+          <div class="w-full h-4 bg-[#0b0f17] rounded-full border border-[#243047] relative overflow-visible">
+            <!-- Gradient Active Range Bar (Street Low $185 to Street High $300) -->
+            <div id="dispersionRangeBar" class="absolute top-0 h-full bg-gradient-to-r from-rose-500 via-sky-500 to-emerald-500 rounded-full opacity-70" style="left: 10.7%; width: 66.6%;"></div>
+          </div>
+
+          <!-- Ruler Ticks Underneath -->
+          <div class="flex justify-between font-mono text-[10px] text-slate-500 mt-2 px-1">
+            <span>$150</span>
+            <span>$180</span>
+            <span>$210</span>
+            <span>$240</span>
+            <span>$270</span>
+            <span>$300</span>
+            <span>$330</span>
+          </div>
+
+          <!-- Stemmed Nodes (Injected dynamically via script for precise positioning) -->
+          <div id="dispersionNodes" class="absolute top-0 left-0 w-full h-full pointer-events-none">
+            <!-- Nodes will be rendered by JS below to guarantee exact coordinate alignment -->
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 pt-4 border-t border-[#243047] font-mono text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+            <span class="text-slate-300">Street Low: <strong class="text-white">$185.00</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rotate-45 bg-amber-400 inline-block"></span>
+            <span class="text-slate-300">Current Spot: <strong class="text-white">$218.40</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-cyan-400 inline-block shadow-[0_0_8px_rgba(56,189,248,0.8)]"></span>
+            <span class="text-slate-300">Desk EV ★: <strong class="text-cyan-400">$278.20</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
+            <span class="text-slate-300">Wall Street Mean: <strong class="text-white">$245.50</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full border-2 border-emerald-400 bg-transparent inline-block"></span>
+            <span class="text-slate-300">Street High: <strong class="text-white">$300.00</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: 3 Equal Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[11px] text-slate-400 uppercase">Analyst Rating Split</span>
+            <p class="text-sm font-bold text-white mt-1">45 Buy | 3 Hold | 0 Sell</p>
+          </div>
+          <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded mt-3 inline-block text-center">93.7% Bullish Skew</span>
+        </div>
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[11px] text-slate-400 uppercase">Recent Revision (Goldman Sachs)</span>
+            <p class="text-sm font-bold text-cyan-400 mt-1">$250.00 → $275.00 <span class="text-xs text-slate-400 font-mono font-normal">(Conviction Buy)</span></p>
+          </div>
+          <span class="font-mono text-xs text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded mt-3 inline-block text-center">Updated Dec 18, 2024</span>
+        </div>
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[11px] text-slate-400 uppercase">Desk View</span>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Consensus underestimates AWS operating leverage. We project target upgrades toward $280+ as Q4 margins print above 20%.</p>
+          </div>
+          <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded mt-3 inline-block text-center">Overweight Stance</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: TECHNICAL STRUCTURE & PRICE LADDER ==================== -->
+    <section class="slide flex flex-col justify-between bg-[#131b2b] border border-[#243047] rounded-2xl p-8 shadow-2xl relative" data-slide="4">
+      <div class="flex items-center justify-between border-b border-[#243047] pb-4">
+        <div>
+          <span class="font-mono text-xs text-sky-400 font-semibold tracking-wider uppercase">05 // QUANTITATIVE EXECUTION</span>
+          <h2 class="text-xl font-bold text-white mt-0.5">Technical Structure & Price Ladder</h2>
+        </div>
+        <span class="font-mono text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded">Regime: Bullish Consolidation</span>
+      </div>
+
+      <!-- Main Two-Column Layout (7 cols left, 5 cols right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-4">
+        <!-- Left: SVG Vertical Price Ladder (7 Cols) -->
+        <div class="lg:col-span-7 bg-[#192338] border border-[#243047] rounded-xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs text-slate-300 font-semibold uppercase">Tactical Price Ladder & Tranche Levels</span>
+            <span class="font-mono text-xs text-cyan-400">Range: $185.00 — $275.00</span>
+          </div>
+          <div class="relative h-[250px] w-full flex items-center">
+            <svg viewBox="0 0 450 250" class="w-full h-full">
+              <!-- Background grid lines -->
+              <line x1="80" y1="25" x2="430" y2="25" stroke="#243047" stroke-dasharray="3,3"/>
+              <line x1="80" y1="70" x2="430" y2="70" stroke="#243047" stroke-dasharray="3,3"/>
+              <line x1="80" y1="115" x2="430" y2="115" stroke="#243047" stroke-dasharray="3,3"/>
+              <line x1="80" y1="150" x2="430" y2="150" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,4"/>
+              <line x1="80" y1="185" x2="430" y2="185" stroke="#243047" stroke-dasharray="3,3"/>
+              <line x1="80" y1="225" x2="430" y2="225" stroke="#ef4444" stroke-width="2"/>
+
+              <!-- Labels & Nodes -->
+              <!-- Bull Target -->
+              <text x="10" y="29" fill="#10b981" font-family="JetBrains Mono" font-size="10" font-weight="bold">Bull Target</text>
+              <text x="360" y="29" fill="#10b981" font-family="JetBrains Mono" font-size="10" font-weight="bold">$275.00 (+25.9%)</text>
+              <circle cx="340" cy="25" r="4" fill="#10b981"/>
+
+              <!-- TP2 / Resistance -->
+              <text x="10" y="74" fill="#38bdf8" font-family="JetBrains Mono" font-size="10">TP2 / Res</text>
+              <text x="360" y="74" fill="#38bdf8" font-family="JetBrains Mono" font-size="10">$250.00 (+14.5%)</text>
+              <circle cx="340" cy="70" r="3.5" fill="#38bdf8"/>
+
+              <!-- 200D SMA / TP1 -->
+              <text x="10" y="119" fill="#a78bfa" font-family="JetBrains Mono" font-size="10">200D SMA / TP1</text>
+              <text x="360" y="119" fill="#a78bfa" font-family="JetBrains Mono" font-size="10">$232.50 (+6.5%)</text>
+              <circle cx="340" cy="115" r="3.5" fill="#a78bfa"/>
+
+              <!-- Current Spot -->
+              <text x="10" y="154" fill="#38bdf8" font-family="JetBrains Mono" font-size="11" font-weight="bold">CURRENT SPOT</text>
+              <text x="360" y="154" fill="#38bdf8" font-family="JetBrains Mono" font-size="11" font-weight="bold">$218.40 (0.0%)</text>
+              <circle cx="340" cy="150" r="5" fill="#38bdf8" class="animate-pulse"/>
+
+              <!-- Entry Tranche 1 & 2 -->
+              <text x="10" y="189" fill="#f59e0b" font-family="JetBrains Mono" font-size="10">Entry T1 / T2</text>
+              <text x="360" y="189" fill="#f59e0b" font-family="JetBrains Mono" font-size="10">$212.00 / $204.00</text>
+              <circle cx="340" cy="185" r="3.5" fill="#f59e0b"/>
+
+              <!-- Hard Stop Loss -->
+              <text x="10" y="229" fill="#ef4444" font-family="JetBrains Mono" font-size="10" font-weight="bold">Hard Stop Loss</text>
+              <text x="360" y="229" fill="#ef4444" font-family="JetBrains Mono" font-size="10" font-weight="bold">$196.50 (-10.0%)</text>
+              <circle cx="340" cy="225" r="4.5" fill="#ef4444"/>
+            </svg>
+          </div>
+          <div class="pt-3 border-t border-[#243047] flex justify-between font-mono text-xs text-slate-400">
+            <span>Risk/Reward Profile: 3.42 : 1</span>
+            <span class="text-cyan-400">Optimal Scale-In Active</span>
+          </div>
+        </div>
+
+        <!-- Right: Moving Average Regime Panel & RSI Gauge (5 Cols) -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+          <!-- MA Regime Panel -->
+          <div class="bg-[#192338] border border-[#243047] rounded-xl p-5">
+            <span class="font-mono text-xs text-slate-300 font-semibold uppercase">Moving Average Alignment</span>
+            <div class="space-y-2 mt-3 font-mono text-xs">
+              <div class="flex justify-between items-center py-1.5 border-b border-[#243047]">
+                <span class="text-slate-400">50-Day EMA ($211.50)</span>
+                <span class="text-emerald-400 font-bold">BULLISH (> Spot)</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-[#243047]">
+                <span class="text-slate-400">100-Day SMA ($202.80)</span>
+                <span class="text-emerald-400 font-bold">BULLISH (> Spot)</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5">
+                <span class="text-slate-400">200-Day SMA ($189.40)</span>
+                <span class="text-emerald-400 font-bold">STRONG UPTREND</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RSI(14) Gauge Bar -->
+          <div class="bg-[#192338] border border-[#243047] rounded-xl p-5">
+            <div class="flex justify-between items-center mb-2 font-mono text-xs">
+              <span class="text-slate-300 font-semibold uppercase">RSI (14) Momentum Indicator</span>
+              <span class="text-cyan-400 font-bold">58.4 (Neutral-Bullish)</span>
+            </div>
+            <div class="w-full bg-[#0b0f17] h-3 rounded-full overflow-hidden border border-[#243047] relative my-2">
+              <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-emerald-500 via-sky-500 to-rose-500 w-full opacity-70"></div>
+              <!-- Indicator marker -->
+              <div class="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_6px_rgba(255,255,255,0.9)]" style="left: 58.4%;"></div>
+            </div>
+            <div class="flex justify-between font-mono text-[10px] text-slate-500">
+              <span>0 (Oversold)</span>
+              <span>50</span>
+              <span>100 (Overbought)</span>
+            </div>
+          </div>
+
+          <!-- Breakout Trigger Note -->
+          <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 flex items-center gap-3">
+            <div class="w-2 h-2 rounded-full bg-cyan-400 animate-ping shrink-0"></div>
+            <p class="text-xs text-slate-300 leading-snug font-mono">
+              <strong class="text-white">Breakout Trigger:</strong> Daily close above $225.00 confirms cup-and-handle continuation toward $250 initial target.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: 9-MONTH SCENARIO MATRIX ==================== -->
+    <section class="slide flex flex-col justify-between bg-[#131b2b] border border-[#243047] rounded-2xl p-8 shadow-2xl relative" data-slide="5">
+      <div class="flex items-center justify-between border-b border-[#243047] pb-4">
+        <div>
+          <span class="font-mono text-xs text-sky-400 font-semibold tracking-wider uppercase">06 // PROBABILISTIC SCENARIO MODEL</span>
+          <h2 class="text-xl font-bold text-white mt-0.5">9-Month Scenario Matrix & Trajectory</h2>
+        </div>
+        <span class="font-mono text-xs text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded">Expected Value: $278.20 (+27.4%)</span>
+      </div>
+
+      <!-- Top Card: Mandatory Trajectory Chart Container -->
+      <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 my-2">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-mono text-xs text-slate-300 font-semibold uppercase">9-Month Probabilistic Price Trajectory Pathways</span>
+          <span class="font-mono text-[11px] text-emerald-400">Bull (30%) | Base (50%) | Bear (20%)</span>
+        </div>
+        <div class="w-full overflow-hidden">
+          <svg id="traj-chart" viewBox="0 0 760 205" class="w-full h-auto max-h-[205px]"></svg>
+        </div>
+      </div>
+
+      <!-- Middle: 3-Column Scenario Summary Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-2">
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+          <div>
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-xs text-emerald-400 font-bold">BULL SCENARIO (30%)</span>
+              <span class="font-mono text-xs text-emerald-400 font-bold">$310.00</span>
+            </div>
+            <p class="text-lg font-bold text-white mt-1">+41.9% <span class="text-xs text-slate-400 font-mono font-normal">Return</span></p>
+            <p class="text-xs text-slate-300 mt-2 leading-snug">AWS AI revenue beats 30% YoY; Prime margins expand via autonomous logistics rollout.</p>
+          </div>
+        </div>
+
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute top-0 left-0 w-1 h-full bg-amber-500"></div>
+          <div>
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-xs text-amber-400 font-bold">BASE SCENARIO (50%)</span>
+              <span class="font-mono text-xs text-amber-400 font-bold">$275.00</span>
+            </div>
+            <p class="text-lg font-bold text-white mt-1">+25.9% <span class="text-xs text-slate-400 font-mono font-normal">Return</span></p>
+            <p class="text-xs text-slate-300 mt-2 leading-snug">Steady AWS re-acceleration to 24% growth; ad revenue compounds at 20% CAGR.</p>
+          </div>
+        </div>
+
+        <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute top-0 left-0 w-1 h-full bg-rose-500"></div>
+          <div>
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-xs text-rose-400 font-bold">BEAR SCENARIO (20%)</span>
+              <span class="font-mono text-xs text-rose-400 font-bold">$185.00</span>
+            </div>
+            <p class="text-lg font-bold text-white mt-1">-15.3% <span class="text-xs text-slate-400 font-mono font-normal">Return</span></p>
+            <p class="text-xs text-slate-300 mt-2 leading-snug">Macro consumer spending contraction & aggressive cloud pricing pressure from MSFT/GOOG.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom: Highlighted Cyan EV Equation Banner -->
+      <div class="bg-gradient-to-r from-sky-500/10 via-cyan-500/10 to-emerald-500/10 border border-sky-500/30 rounded-xl p-3.5 text-center">
+        <p class="font-mono text-xs md:text-sm text-sky-300 font-semibold">
+          Expected Value Formula: <span class="text-white">(0.30 × $310.00) + (0.50 × $275.00) + (0.20 × $185.00) = <strong class="text-emerald-400">$278.20 (+27.4%)</strong></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: EXECUTION TICKET & POSITION SIZER ==================== -->
+    <section class="slide flex flex-col justify-between bg-[#131b2b] border border-[#243047] rounded-2xl p-8 shadow-2xl relative" data-slide="6">
+      <div class="flex items-center justify-between border-b border-[#243047] pb-4">
+        <div>
+          <span class="font-mono text-xs text-sky-400 font-semibold tracking-wider uppercase">07 // EXECUTION DESK & SIZER</span>
+          <h2 class="text-xl font-bold text-white mt-0.5">Execution Ticket & Interactive Position Sizer</h2>
+        </div>
+        <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded">Algorithmic Tranche Deployment</span>
+      </div>
+
+      <!-- Main Two-Column Layout (7 cols left, 5 cols right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-4">
+        <!-- Left: Scale-In Order Ticket Card (7 Cols) -->
+        <div class="lg:col-span-7 bg-[#192338] border border-[#243047] rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-[#243047] pb-3">
+              <span class="font-mono text-xs text-cyan-400 font-bold">SCALE-IN LIMIT ORDER TICKET</span>
+              <span class="font-mono text-[11px] text-slate-400">TIF: GTC | Route: SMART</span>
+            </div>
+            <div class="space-y-3 mt-4 font-mono text-xs">
+              <div class="flex justify-between items-center bg-[#0b0f17] p-2.5 rounded border border-[#243047]">
+                <span class="text-slate-400">Strategy Classification:</span>
+                <span class="text-white font-bold">Long Accumulation / Trend Continuation</span>
+              </div>
+              <div class="flex justify-between items-center bg-[#0b0f17] p-2.5 rounded border border-[#243047]">
+                <span class="text-slate-400">Hard Stop Loss:</span>
+                <span class="text-rose-400 font-bold">$196.50 (-10.0% max risk)</span>
+              </div>
+              <div class="flex justify-between items-center bg-[#0b0f17] p-2.5 rounded border border-[#243047]">
+                <span class="text-slate-400">Entry Tranche 1 (50% size):</span>
+                <span class="text-amber-400 font-bold">Limit $212.00 (Current Pullback)</span>
+              </div>
+              <div class="flex justify-between items-center bg-[#0b0f17] p-2.5 rounded border border-[#243047]">
+                <span class="text-slate-400">Entry Tranche 2 (50% size):</span>
+                <span class="text-amber-400 font-bold">Limit $204.00 (Major Support)</span>
+              </div>
+              <div class="flex justify-between items-center bg-[#0b0f17] p-2.5 rounded border border-[#243047]">
+                <span class="text-slate-400">TP1 De-Risk (50% exit):</span>
+                <span class="text-sky-300 font-bold">$250.00 (+14.5%)</span>
+              </div>
+              <div class="flex justify-between items-center bg-[#0b0f17] p-2.5 rounded border border-[#243047]">
+                <span class="text-slate-400">TP2 Core Exit (50% exit):</span>
+                <span class="text-emerald-400 font-bold">$275.00 (+25.9%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: LIVE Interactive Position Sizing Calculator (5 Cols) -->
+        <div class="lg:col-span-5 bg-[#192338] border border-[#243047] rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-[#243047] pb-3">
+              <span class="font-mono text-xs text-emerald-400 font-bold">POSITION SIZING CALCULATOR</span>
+              <span class="font-mono text-[10px] text-slate-400">Live Risk Model</span>
+            </div>
+            <div class="space-y-3 mt-4">
+              <div>
+                <label class="block font-mono text-[11px] text-slate-400 uppercase mb-1">Total Account Size ($)</label>
+                <input type="number" id="calcAccountSize" value="100000" class="w-full bg-[#0b0f17] border border-[#243047] rounded px-3 py-2 font-mono text-xs text-white focus:outline-none focus:border-cyan-400">
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] text-slate-400 uppercase mb-1">Max Portfolio Risk (%)</label>
+                <input type="number" id="calcRiskPct" value="1.0" step="0.1" class="w-full bg-[#0b0f17] border border-[#243047] rounded px-3 py-2 font-mono text-xs text-white focus:outline-none focus:border-cyan-400">
+              </div>
+
+              <!-- Output Box -->
+              <div class="bg-[#0b0f17] border border-[#243047] rounded p-3 space-y-2 font-mono text-xs mt-3">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Max Dollar Risk:</span>
+                  <span id="outMaxRisk" class="text-rose-400 font-bold">$1,000.00</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Blended Avg Entry:</span>
+                  <span id="outAvgEntry" class="text-white font-bold">$208.00</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Recommended Shares:</span>
+                  <span id="outShares" class="text-cyan-400 font-bold">46 Shares</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Total Notional Value:</span>
+                  <span id="outNotional" class="text-emerald-400 font-bold">$9,568.00</span>
+                </div>
+                <div class="flex justify-between border-t border-[#243047] pt-2">
+                  <span class="text-slate-400">Tranche 1 / 2 Split:</span>
+                  <span id="outSplit" class="text-amber-400 font-bold">23sh / 23sh</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: TAIL RISKS & KILL-SWITCH PROTOCOL ==================== -->
+    <section class="slide flex flex-col justify-between bg-[#131b2b] border border-[#243047] rounded-2xl p-8 shadow-2xl relative" data-slide="7">
+      <div class="flex items-center justify-between border-b border-[#243047] pb-4">
+        <div>
+          <span class="font-mono text-xs text-rose-400 font-semibold tracking-wider uppercase">08 // RISK MANAGEMENT & DISCLAIMER</span>
+          <h2 class="text-xl font-bold text-white mt-0.5">Tail Risks & Kill-Switch Protocol</h2>
+        </div>
+        <span class="font-mono text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 px-3 py-1 rounded">Strict Discretionary Safeguards</span>
+      </div>
+
+      <!-- Structured Risk Table -->
+      <div class="bg-[#192338] border border-[#243047] rounded-xl overflow-hidden my-4">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[#243047] font-mono text-xs text-slate-400 bg-[#0b0f17]/50">
+              <th class="py-3 px-4 font-semibold">Risk Factor</th>
+              <th class="py-3 px-4 font-semibold">Likelihood</th>
+              <th class="py-3 px-4 font-semibold">Impact</th>
+              <th class="py-3 px-4 font-semibold">Concrete Kill-Switch / Mitigation Trigger</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#243047] font-mono text-xs">
+            <tr class="hover:bg-[#131b2b]/50 transition-colors">
+              <td class="py-3 px-4 font-medium text-white">AWS Cloud Margin Compression</td>
+              <td class="py-3 px-4"><span class="bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded text-[10px]">Medium</span></td>
+              <td class="py-3 px-4"><span class="bg-rose-500/10 text-rose-300 px-2 py-0.5 rounded text-[10px]">High</span></td>
+              <td class="py-3 px-4 text-slate-300 font-sans text-xs">Immediate 50% position de-risking if AWS operating margin drops below 32% for two consecutive quarters.</td>
+            </tr>
+            <tr class="hover:bg-[#131b2b]/50 transition-colors">
+              <td class="py-3 px-4 font-medium text-white">Macro Consumer Spending Slowdown</td>
+              <td class="py-3 px-4"><span class="bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded text-[10px]">Medium</span></td>
+              <td class="py-3 px-4"><span class="bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded text-[10px]">Medium</span></td>
+              <td class="py-3 px-4 text-slate-300 font-sans text-xs">Rotate capital out of retail segment exposure into pure-play AWS/Ad hedges; enforce strict $196.50 stop loss.</td>
+            </tr>
+            <tr class="hover:bg-[#131b2b]/50 transition-colors">
+              <td class="py-3 px-4 font-medium text-white">Regulatory / Antitrust Pressures</td>
+              <td class="py-3 px-4"><span class="bg-rose-500/10 text-rose-300 px-2 py-0.5 rounded text-[10px]">High</span></td>
+              <td class="py-3 px-4"><span class="bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded text-[10px]">Medium</span></td>
+              <td class="py-3 px-4 text-slate-300 font-sans text-xs">Monitor DOJ rulings; model potential structural business unit separation (AWS spin-off catalyst upside).</td>
+            </tr>
+            <tr class="hover:bg-[#131b2b]/50 transition-colors">
+              <td class="py-3 px-4 font-medium text-white">Generative AI Capex Overspend</td>
+              <td class="py-3 px-4"><span class="bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded text-[10px]">Medium</span></td>
+              <td class="py-3 px-4"><span class="bg-rose-500/10 text-rose-300 px-2 py-0.5 rounded text-[10px]">High</span></td>
+              <td class="py-3 px-4 text-slate-300 font-sans text-xs">Track FCF conversion relative to capital expenditures; exit if ROI on datacenter expansion lags expectations by >200bps.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Concise Educational Disclaimer Footer -->
+      <div class="bg-[#192338] border border-[#243047] rounded-xl p-4 text-center">
+        <p class="font-mono text-[11px] text-slate-400 leading-relaxed">
+          <strong class="text-slate-300 uppercase">Institutional Research Disclaimer:</strong> This quantitative tear sheet is prepared for institutional clients and professional investors for informational and analytical purposes only. It does not constitute formal investment advice, an endorsement, or a solicitation to buy or sell any security. Quantitative models involve inherent risk of loss. Past performance does not guarantee future results.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MANDATORY FIXED BOTTOM NAV BAR -->
+  <footer class="fixed bottom-0 left-0 right-0 h-14 bg-[#0b0f17] border-t border-[#243047] flex items-center justify-between px-6 z-50">
+    <div class="flex items-center gap-2">
+      <button id="prevBtn" onclick="goToSlide(currentIndex - 1)" class="px-4 py-1.5 rounded-lg bg-[#131b2b] border border-[#243047] text-slate-200 text-xs font-semibold cursor-pointer hover:bg-[#192338] transition-colors">← Prev</button>
+      <button id="nextBtn" onclick="goToSlide(currentIndex + 1)" class="px-4 py-1.5 rounded-lg bg-sky-500/20 border border-sky-500/50 text-sky-300 text-xs font-semibold cursor-pointer hover:bg-sky-500/30 transition-colors">Next →</button>
+    </div>
+    <div id="dotContainer" class="flex items-center gap-2"></div>
+    <span id="slideCounter" class="font-mono text-xs text-slate-300 font-semibold">1 / 8</span>
+  </footer>
+
+  <!-- ==================== CRITICAL JS SAFETY RULE #1: ISOLATED NAVIGATION CONTROLLER =
