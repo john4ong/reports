@@ -1,0 +1,18 @@
+[
+  {
+    "ticker": "MATW",
+    "file": "MATW.html",
+    "verdict": "ACCUMULATE",
+    "spot": "18.97",
+    "ev": "22.55",
+    "updated": "2026-12-24"
+  },
+  {
+    "ticker": "VNT",
+    "file": "VNT.html",
+    "verdict": "ACCUMULATE",
+    "spot": "43.83",
+    "ev": "48.62",
+    "updated": "2026-12-24"
+  }
+]
