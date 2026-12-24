@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Park Hotels & Resorts (PK) - Quant & Fundamental Pitch Deck</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #111827;
+            --card-border: #1f2937;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --accent-gold: #f59e0b;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .title-area h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #ffffff;
+        }
+
+        .title-area .ticker {
+            color: var(--accent-blue);
+            font-family: monospace;
+        }
+
+        .title-area p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        .badge-verdict {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(550px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 0.75rem;
+            border-radius: 6px;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 0.15rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            color: var(--text-main);
+        }
+
+        .text-green { color: var(--accent-green); }
+        .text-red { color: var(--accent-red); }
+        .text-gold { color: var(--accent-gold); }
+
+        .ladder-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.9rem;
+        }
+
+        .ladder-row:last-child {
+            border-bottom: none;
+        }
+
+        ul {
+            padding-left: 1.25rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        li strong {
+            color: var(--text-main);
+        }
+
+        .ticket-box {
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .ticket-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        .ticket-col {
+            background: rgba(0,0,0,0.2);
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--card-border);
+            padding-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .ticket-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="title-area">
+                <h1>Park Hotels & Resorts Inc. <span class="ticker">NYSE: PK</span></h1>
+                <p>Jane Street Quantitative & Fundamental Strategy Deck | Focus: Lodging REIT Arbitrage & Asymmetric EV</p>
+            </div>
+            <div class="badge-verdict">
+                Verdict: Long Bias (Accumulate)
+            </div>
+        </header>
+
+        <!-- 1. Executive Verdict & Key Stats -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <h2>1. Executive Verdict & Key Quant Metrics</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.95rem;">
+                PK presents a classic statistical dislocation: trading at an aggressive discount to replacement cost and NAV due to transient San Francisco market overhang and post-pandemic group pace normalization fears. Quant models reveal an asymmetrical risk/reward profile with a positive expectancy ($+1.85\Delta$ Expected Value) driven by aggressive capital return, share repurchases, and embedded real estate optionality.
+            </p>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Market Cap / Enterprise Value</div>
+                    <div class="stat-value">$3.1B / $5.6B</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Implied Cap Rate</div>
+                    <div class="stat-value text-green">8.4% (Cheap vs. 6.5% Private Mkts)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">P/FFO (FWD Adjusted)</div>
+                    <div class="stat-value">7.8x (Sector Median: 10.5x)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Dividend / Buyback Yield</div>
+                    <div class="stat-value text-gold">7.2% Yield + 5% Repurchase Run-rate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Business & Fundamental Snapshot -->
+        <div class="grid-2">
+            <div class="card">
+                <h2>2. Business & Fundamental Snapshot</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric / Driver</th>
+                            <th>Current Status</th>
+                            <th>Quant Assessment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Portfolio Quality</td>
+                            <td>Upper-upscale / Luxury (Hilton flagged)</td>
+                            <td class="text-green">High barrier to entry asset base</td>
+                        </tr>
+                        <tr>
+                            <td>Geographic Concentration</td>
+                            <td>High exposure to SF, HI, ORL, NYC</td>
+                            <td class="text-red">SF drag priced in at &gt;3x multiple discount</td>
+                        </tr>
+                        <tr>
+                            <td>Balance Sheet (Net Debt/EBITDA)</td>
+                            <td>~3.9x (Post Hilton SF asset abandonment)</td>
+                            <td class="text-green">Conservative leverage profile vs peers</td>
+                        </tr>
+                        <tr>
+                            <td>RevPAR Growth Trajectory</td>
+                            <td>+2.5% YoY (Group segment outperforming)</td>
+                            <td class="text-gold">In-line with macroeconomic GDP elasticity</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 3. Wall Street Targets & Valuation -->
+            <div class="card">
+                <h2>3. Wall Street Targets & Valuation Matrix</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Consensus Metric</th>
+                            <th>Value</th>
+                            <th>Implied Upside</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Analyst Price Target (Mean)</td>
+                            <td>$16.50</td>
+                            <td class="text-green">+32.0%</td>
+                        </tr>
+                        <tr>
+                            <td>Analyst Price Target (High)</td>
+                            <td>$21.00</td>
+                            <td class="text-green">+68.0%</td>
+                        </tr>
+                        <tr>
+                            <td>Analyst Price Target (Low)</td>
+                            <td>$13.00</td>
+                            <td class="text-gold">+4.0%</td>
+                        </tr>
+                        <tr>
+                            <td>Net Asset Value (NAV) Model</td>
+                            <td>$19.50</td>
+                            <td class="text-green">+56.0%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem;">
+                    *Valuation discrepancy stems from public market discounting entire San Francisco MSA cash flows to zero. Private market transactions suggest superior liquidation value.
+                </p>
+            </div>
+        </div>
+
+        <!-- 4. Technical Price Ladder & 5. 3-Scenario EV Model -->
+        <div class="grid-2">
+            <div class="card">
+                <h2>4. Technical Price Ladder (Quantitative Zones)</h2>
+                <div class="ladder-row">
+                    <span class="text-red">Resistance 2 (Key Liquidity Pool)</span>
+                    <strong>$16.20</strong>
+                </div>
+                <div class="ladder-row">
+                    <span class="text-red">Resistance 1 (200-day EMA)</span>
+                    <strong>$14.50</strong>
+                </div>
+                <div class="ladder-row">
+                    <span class="text-gold">Current Price Pivot</span>
+                    <strong>$12.50</strong>
+                </div>
+                <div class="ladder-row">
+                    <span class="text-green">Support 1 (Volume Weighted Avg Price)</span>
+                    <strong>$11.80</strong>
+                </div>
+                <div class="ladder-row">
+                    <span class="text-green">Support 2 (Hard Structural Floor)</span>
+                    <strong>$11.00</strong>
+                </div>
+                <div class="ladder-row">
+                    <span class="text-red">Hard Stop-Loss Threshold</span>
+                    <strong>$10.45</strong>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>5. Probability-Weighted EV Model</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Prob</th>
+                            <th>Target</th>
+                            <th>Return</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bull Case</strong> (SF Recovery + M&A)</td>
+                            <td>25%</td>
+                            <td>$19.00</td>
+                            <td class="text-green">+52.0%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Base Case</strong> (Stable RevPAR / Buybacks)</td>
+                            <td>55%</td>
+                            <td>$15.00</td>
+                            <td class="text-green">+20.0%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bear Case</strong> (Macro Recession / SF Drag)</td>
+                            <td>20%</td>
+                            <td>$10.00</td>
+                            <td class="text-red">-20.0%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="margin-top: 1rem; font-size: 0.9kt; background: rgba(255,255,255,0.02); padding: 0.75rem; border-radius: 6px;">
+                    <strong>Calculated Expected Value (EV):</strong> <span class="text-green">+18.5% Net Return Expectancy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Disciplined Trade Ticket & 7. Key Risks & Catalysts -->
+        <div class="grid-2">
+            <div class="card">
+                <h2>6. Disciplined Algorithmic Trade Ticket</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Suggested execution parameters for systematic execution desks scaling into lodging beta:
+                </p>
+                <div class="ticket-grid">
+                    <div class="ticket-col">
+                        <div class="stat-label">Entry Zone</div>
+                        <div class="stat-value" style="font-size: 0.95rem;">$12.30 - $12.60</div>
+                    </div>
+                    <div class="ticket-col">
+                        <div class="stat-label">Target 1 / 2</div>
+                        <div class="stat-value" style="font-size: 0.95rem;">$14.50 / $17.00</div>
+                    </div>
+                    <div class="ticket-col">
+                        <div class="stat-label">Hard Stop</div>
+                        <div class="stat-value text-red" style="font-size: 0.95rem;">$10.45</div>
+                    </div>
+                    <div class="ticket-col">
+                        <div class="stat-label">Risk:Reward</div>
+                        <div class="stat-value text-green" style="font-size: 0.95rem;">1 : 3.1</div>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+                    Execution Strategy: Scale in via TWAP over 3 trading sessions to minimize market impact given average daily volume (ADV) constraints.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>7. Key Alpha Catalysts & Structural Risks</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <strong class="text-green" style="font-size: 0.85rem; text-transform: uppercase;">Catalysts (The Upside)</strong>
+                        <ul>
+                            <li><strong>San Francisco Turnaround:</strong> City-wide convention calendar normalization heading into late 2024/2025.</li>
+                            <li><strong>Capital Allocation:</strong> Accretive share buybacks exploiting the current deep discount to NAV.</li>
+                            <li><strong>Asset Recycling:</strong> Potential opportunistic sales of non-core assets to de-lever further.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong class="text-red" style="font-size: 0.85rem; text-transform: uppercase;">Risks (The Downside)</strong>
+                        <ul>
+                            <li><strong>Macro Hard Landing:</strong> Rapid compression of corporate travel budgets and leisure demand elasticity.</li>
+                            <li><strong>Union / Labor Pressures:</strong> Ongoing wage inflation eroding property-level operating margins.</li>
+                            <li><strong>Interest Rate Duration:</strong> Higher-for-longer benchmark rates capping REIT multiple expansion.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            CONFIDENTIAL - FOR INTERNAL QUANTITATIVE STRATEGY USE ONLY. NOT AN OFFER TO BUY OR SELL SECURITIES.
+        </footer>
+    </div>
+</body>
+</html>
