@@ -3,200 +3,632 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Equity Research Desk | digitaltrading.com</title>
+  <title>Quantitative Pitch Decks // digitaltrading.com</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #090d16; color: #e2e8f0; display: flex; height: 100vh; overflow: hidden; }
-    .sidebar { width: 320px; background: #0f172a; border-right: 1px solid #1e293b; display: flex; flex-direction: column; padding: 16px; gap: 12px; }
-    .brand { display: flex; align-items: center; justify-content: space-between; }
-    .brand h1 { font-size: 15px; font-weight: 700; color: #38bdf8; letter-spacing: 0.4px; }
-    .brand span { font-size: 11px; color: #64748b; }
-    .search-row { display: flex; gap: 6px; }
-    input, textarea, button { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 6px; padding: 8px 10px; font-size: 13px; }
-    input:focus, textarea:focus { outline: none; border-color: #38bdf8; }
-    .search-row input { flex: 1; text-transform: uppercase; font-weight: 600; }
-    button { background: #0284c7; border: none; font-weight: 600; cursor: pointer; transition: 0.15s; white-space: nowrap; }
-    button:hover { background: #0369a1; }
-    .btn-gen { background: #7c3aed; width: 100%; }
-    .btn-gen:hover { background: #6d28d9; }
-    .btn-save { background: #059669; width: 100%; display: none; }
-    .btn-save:hover { background: #047857; }
-    .btn-sec { background: #1e293b; border: 1px solid #334155; font-size: 12px; width: 100%; }
-    .btn-sec:hover { border-color: #38bdf8; }
-    .watchlist { flex: 1; overflow-y: auto; border-top: 1px solid #1e293b; padding-top: 10px; }
-    .card { padding: 10px 12px; border-radius: 6px; background: #1e293b; margin-bottom: 8px; cursor: pointer; border: 1px solid transparent; transition: 0.15s; }
-    .card:hover, .card.active { border-color: #38bdf8; background: #172554; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
-    .badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #064e3b; color: #34d399; font-weight: 600; }
-    .card-sub { font-size: 11px; color: #94a3b8; margin-top: 4px; }
-    .viewer { flex: 1; display: flex; flex-direction: column; background: #020617; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #0f172a; border-bottom: 1px solid #1e293b; font-size: 13px; }
-    .topbar a { color: #38bdf8; text-decoration: none; font-weight: 600; }
-    iframe { flex: 1; width: 100%; border: none; background: #090d16; }
-    .status { font-size: 11px; color: #38bdf8; min-height: 14px; }
-    #manualBox { display: none; border-top: 1px solid #1e293b; padding-top: 10px; gap: 6px; flex-direction: column; }
+    :root {
+      --bg: #070b14;
+      --panel: #0e1626;
+      --panel-hover: #142036;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 310px;
+      min-width: 280px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .brand {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Generator Box */
+    .generator {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .generator-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ticker-input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 9px 11px;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .ticker-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 12px;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.45);
+      color: var(--cyan);
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: rgba(34, 211, 238, 0.22);
+    }
+
+    .btn-save {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: var(--emerald);
+      width: 100%;
+      display: none;
+    }
+
+    .btn-save:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.24);
+    }
+
+    .status {
+      font-size: 11px;
+      color: var(--muted);
+      min-height: 15px;
+      line-height: 1.35;
+    }
+
+    .status.error {
+      color: var(--rose);
+    }
+
+    .status.ok {
+      color: var(--emerald);
+    }
+
+    /* Reports List */
+    .list-header {
+      padding: 12px 16px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .refresh-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      padding: 2px 4px;
+    }
+
+    .refresh-btn:hover {
+      color: var(--cyan);
+    }
+
+    .reports-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .report-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .report-card:hover {
+      background: var(--panel-hover);
+      border-color: #334155;
+    }
+
+    .report-card.active {
+      background: rgba(34, 211, 238, 0.08);
+      border-color: var(--cyan);
+    }
+
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-ticker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .verdict-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .verdict-badge.buy {
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .verdict-badge.watch,
+    .verdict-badge.draft {
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .card-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .delete-btn {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      color: #f87171;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 5px 7px;
+      opacity: 0.65;
+      transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .delete-btn:hover {
+      opacity: 1;
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+
+    /* Viewer Area */
+    .viewer {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: var(--bg);
+    }
+
+    .viewer-bar {
+      height: 44px;
+      padding: 0 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .viewer-title {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .open-tab {
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 11px;
+      display: none;
+    }
+
+    .open-tab:hover {
+      text-decoration: underline;
+    }
+
+    iframe#deckFrame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: var(--bg);
+    }
+
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      gap: 8px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .empty-state strong {
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: 45vh;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .viewer {
+        height: 55vh;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="sidebar">
+  <aside class="sidebar">
     <div class="brand">
-      <h1>⚡ RESEARCH DESK</h1>
-      <span>digitaltrading.com</span>
+      <div class="brand-tag">digitaltrading.com // desk</div>
+      <h1>Quant Pitch Decks</h1>
     </div>
 
-    <div class="search-row">
-      <input id="tickerInput" type="text" placeholder="Ticker (e.g. AMZN)" onkeydown="if(event.key==='Enter') handleView()" />
-      <button onclick="handleView()">View</button>
+    <div class="generator">
+      <div class="generator-row">
+        <input
+          id="tickerInput"
+          class="ticker-input"
+          type="text"
+          maxlength="10"
+          placeholder="Ticker (e.g. AMZN)"
+          autocomplete="off"
+        />
+      </div>
+      <button id="generateBtn" class="btn btn-primary" onclick="generateReport()">
+        ✨ Generate New Report (AI)
+      </button>
+      <button id="saveBtn" class="btn btn-save" onclick="saveReport()">
+        💾 Save Report to GitHub
+      </button>
+      <div id="statusMsg" class="status"></div>
     </div>
 
-    <button class="btn-gen" onclick="generateResearch()">✨ Generate New Report (AI)</button>
-    <button id="saveGitHubBtn" class="btn-save" onclick="saveCurrentToGitHub()">💾 Save Report to GitHub</button>
-    <div id="status" class="status"></div>
-
-    <div class="watchlist" id="watchlist">Loading saved decks...</div>
-
-    <button class="btn-sec" onclick="toggleManual()">+ Paste / Upload HTML Deck</button>
-    <div id="manualBox">
-      <input id="mTicker" type="text" placeholder="Ticker (e.g. NVDA)" style="text-transform:uppercase;" />
-      <input id="mVerdict" type="text" placeholder="Verdict (e.g. ACCUMULATE)" />
-      <textarea id="mHtml" rows="3" placeholder="Paste raw HTML code here..." style="font-family:monospace;font-size:11px;"></textarea>
-      <button class="btn-save" style="display:block;" onclick="previewAndSaveManual()">Preview & Save to GitHub</button>
+    <div class="list-header">
+      <span>Saved Reports (<span id="reportCount">0</span>)</span>
+      <button class="refresh-btn" onclick="loadReports()" title="Reload reports.json">↻ Refresh</button>
     </div>
-  </div>
 
-  <div class="viewer">
-    <div class="topbar">
-      <span id="viewerTitle">Select a stock or enter a ticker symbol</span>
-      <a id="openDirect" href="#" target="_blank" style="display:none;">Open Standalone ↗</a>
+    <div id="reportsList" class="reports-list"></div>
+  </aside>
+
+  <main class="viewer">
+    <div class="viewer-bar">
+      <span id="viewerTitle" class="viewer-title">Select a report or generate a new ticker</span>
+      <a id="openTabLink" class="open-tab" href="#" target="_blank" rel="noopener">Open in New Tab ↗</a>
     </div>
-    <iframe id="deckFrame" srcdoc="<div style='color:#64748b;font-family:sans-serif;padding:48px;text-align:center;'><h2>Equity Research Desk</h2><p style='margin-top:8px;font-size:14px;'>Click a saved stock on the left, or type a ticker symbol (e.g. <b>MATW</b>, <b>VNT</b>, <b>AMZN</b>).</p></div>"></iframe>
-  </div>
+
+    <div id="emptyState" class="empty-state">
+      <strong>No deck selected</strong>
+      <span>Pick a ticker on the left or generate a new multi-slide report.</span>
+    </div>
+
+    <iframe id="deckFrame" style="display: none;"></iframe>
+  </main>
 
   <script>
-    // Replace with your deployed Cloudflare Worker URL (leave empty to use static GitHub viewing only)
     const WORKER_API_URL = "https://reports-api.john4ong.workers.dev";
 
-    let reports = [];
-    let activeDraft = null; // { ticker, verdict, html }
+    let pendingDraft = null; // { ticker, verdict, html }
+    let activeTicker = null;
+
+    function setStatus(msg, type = "") {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.className = "status" + (type ? ` ${type}` : "");
+    }
+
+    function verdictClass(verdict = "") {
+      const v = verdict.toUpperCase();
+      if (v.includes("BUY") || v.includes("LONG") || v.includes("BULL")) return "buy";
+      if (v.includes("WATCH") || v.includes("HOLD") || v.includes("DRAFT")) return "watch";
+      return "";
+    }
+
+    function showIframeUrl(file, ticker) {
+      const empty = document.getElementById("emptyState");
+      const frame = document.getElementById("deckFrame");
+      const title = document.getElementById("viewerTitle");
+      const link = document.getElementById("openTabLink");
+
+      empty.style.display = "none";
+      frame.style.display = "block";
+      frame.removeAttribute("srcdoc");
+      frame.src = `./${file}?t=${Date.now()}`;
+
+      title.textContent = `${ticker} // ${file}`;
+      link.href = `./${file}`;
+      link.style.display = "inline";
+    }
+
+    function showIframeHtml(html, ticker) {
+      const empty = document.getElementById("emptyState");
+      const frame = document.getElementById("deckFrame");
+      const title = document.getElementById("viewerTitle");
+      const link = document.getElementById("openTabLink");
+
+      empty.style.display = "none";
+      frame.style.display = "block";
+      frame.removeAttribute("src");
+      frame.srcdoc = html;
+
+      title.textContent = `${ticker} // UNSAVED AI DRAFT`;
+      link.style.display = "none";
+    }
+
+    function selectReport(item, cardEl) {
+      activeTicker = item.ticker;
+      document.querySelectorAll(".report-card").forEach(c => c.classList.remove("active"));
+      if (cardEl) cardEl.classList.add("active");
+      showIframeUrl(item.file, item.ticker);
+    }
 
     async function loadReports() {
+      const listEl = document.getElementById("reportsList");
+      const countEl = document.getElementById("reportCount");
+
       try {
         const res = await fetch(`./reports.json?t=${Date.now()}`, { cache: "no-store" });
-        reports = await res.json();
-        renderWatchlist(reports);
-      } catch (e) {
-        document.getElementById('watchlist').innerHTML =
-          '<div style="font-size:12px;color:#f87171;">Could not load reports.json</div>';
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const items = await res.json();
+
+        countEl.textContent = items.length;
+        listEl.innerHTML = "";
+
+        if (!items.length) {
+          listEl.innerHTML = `<div style="color:#94a3b8;font-size:12px;padding:12px;">No saved reports yet.</div>`;
+          return;
+        }
+
+        items.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "report-card" + (activeTicker === item.ticker ? " active" : "");
+          card.dataset.ticker = item.ticker;
+
+          const metaParts = [];
+          if (item.spot) metaParts.push(`Spot ${item.spot}`);
+          if (item.ev) metaParts.push(`EV ${item.ev}`);
+          if (item.updated) metaParts.push(item.updated);
+
+          card.innerHTML = `
+            <div class="card-info">
+              <div class="card-top">
+                <span class="card-ticker">${item.ticker}</span>
+                <span class="verdict-badge ${verdictClass(item.verdict)}">${item.verdict || "WATCH"}</span>
+              </div>
+              <div class="card-meta">${metaParts.join(" · ") || item.file}</div>
+            </div>
+            <button
+              class="delete-btn"
+              title="Delete ${item.ticker}"
+              onclick="deleteReport('${item.ticker}', '${item.file}', event)"
+            >🗑</button>
+          `;
+
+          card.addEventListener("click", () => selectReport(item, card));
+          listEl.appendChild(card);
+        });
+      } catch (err) {
+        setStatus(`Could not load reports.json: ${err.message}`, "error");
       }
     }
 
-    function renderWatchlist(list) {
-      const box = document.getElementById('watchlist');
-      if (!list.length) {
-        box.innerHTML = '<div style="font-size:12px;color:#64748b;">No saved decks yet.</div>';
+    async function generateReport() {
+      const input = document.getElementById("tickerInput");
+      const genBtn = document.getElementById("generateBtn");
+      const saveBtn = document.getElementById("saveBtn");
+      const ticker = input.value.trim().toUpperCase();
+
+      if (!ticker) {
+        setStatus("Enter a stock ticker first.", "error");
+        input.focus();
         return;
       }
-      box.innerHTML = list.map(r => `
-        <div class="card" onclick="openSaved('${r.ticker}', '${r.file}')">
-          <div class="card-top">
-            <span>${r.ticker}</span>
-            <span class="badge">${r.verdict || 'WATCH'}</span>
-          </div>
-          <div class="card-sub">${r.updated || ''} ${r.spot ? '&bull; Spot: $' + r.spot : ''} ${r.ev ? '&bull; EV: $' + r.ev : ''}</div>
-        </div>
-      `).join('');
-    }
 
-    function openSaved(ticker, file) {
-      activeDraft = null;
-      document.getElementById('saveGitHubBtn').style.display = 'none';
-      document.getElementById('viewerTitle').textContent = `${ticker} — Saved Pitch Deck`;
-      const link = document.getElementById('openDirect');
-      link.href = `./${file}`;
-      link.style.display = 'inline';
-      const frame = document.getElementById('deckFrame');
-      frame.removeAttribute('srcdoc');
-      frame.src = `./${file}`;
-      setStatus('');
-    }
+      genBtn.disabled = true;
+      saveBtn.style.display = "none";
+      pendingDraft = null;
+      setStatus(`Generating ${ticker} multi-slide deck...`);
 
-    function handleView() {
-      const t = document.getElementById('tickerInput').value.toUpperCase().trim();
-      if (!t) return renderWatchlist(reports);
-      const found = reports.find(r => r.ticker.toUpperCase() === t);
-      if (found) openSaved(found.ticker, found.file);
-      else setStatus(`No saved report for ${t}. Click "Generate New Report" or upload HTML.`);
-    }
-
-    async function generateResearch() {
-      const ticker = document.getElementById('tickerInput').value.toUpperCase().trim();
-      if (!ticker) return setStatus('Enter a ticker symbol first (e.g. AMZN).');
-      if (!WORKER_API_URL) return setStatus('Set WORKER_API_URL in index.html to enable live AI generation.');
-
-      setStatus(`Generating ${ticker} deck via Gemini...`);
       try {
         const res = await fetch(`${WORKER_API_URL}/api/generate`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ticker })
         });
         const data = await res.json();
-        if (!data.html) throw new Error(data.error || 'No HTML returned');
+        if (!res.ok) throw new Error(data.error || "Generation failed");
+        if (!data.html) throw new Error("Empty HTML returned by Worker");
 
-        activeDraft = { ticker, verdict: data.verdict || 'RESEARCH', html: data.html };
-        document.getElementById('viewerTitle').textContent = `${ticker} — Unsaved AI Draft`;
-        document.getElementById('openDirect').style.display = 'none';
-        document.getElementById('deckFrame').srcdoc = data.html;
-        document.getElementById('saveGitHubBtn').style.display = 'block';
-        setStatus(`Ready! Click "Save Report to GitHub" to publish ${ticker}.html.`);
-      } catch (e) {
-        setStatus('Error: ' + e.message);
+        pendingDraft = {
+          ticker,
+          verdict: data.verdict || "AI DRAFT",
+          html: data.html
+        };
+
+        document.querySelectorAll(".report-card").forEach(c => c.classList.remove("active"));
+        showIframeHtml(data.html, ticker);
+
+        saveBtn.style.display = "block";
+        setStatus(`${ticker} draft ready. Click Save Report to commit to GitHub.`, "ok");
+      } catch (err) {
+        setStatus(`Error: ${err.message}`, "error");
+      } finally {
+        genBtn.disabled = false;
       }
     }
 
-    async function saveCurrentToGitHub() {
-      if (!activeDraft) return;
-      if (!WORKER_API_URL) return setStatus('Set WORKER_API_URL in index.html to save to GitHub.');
+    async function saveReport() {
+      if (!pendingDraft) return;
+      const saveBtn = document.getElementById("saveBtn");
+      saveBtn.disabled = true;
+      setStatus(`Saving ${pendingDraft.ticker}.html to GitHub...`);
 
-      setStatus(`Saving ${activeDraft.ticker}.html to GitHub...`);
       try {
         const res = await fetch(`${WORKER_API_URL}/api/save`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(activeDraft)
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(pendingDraft)
         });
         const data = await res.json();
-        if (!data.success) throw new Error(data.error || 'Save failed');
+        if (!res.ok) throw new Error(data.error || "Save failed");
 
-        document.getElementById('saveGitHubBtn').style.display = 'none';
-        setStatus(`Saved ${activeDraft.ticker}.html! GitHub Pages will update in ~30–60s.`);
-        setTimeout(loadReports, 3000);
-      } catch (e) {
-        setStatus('Save error: ' + e.message);
+        const savedTicker = pendingDraft.ticker;
+        activeTicker = savedTicker;
+        pendingDraft = null;
+        saveBtn.style.display = "none";
+        setStatus(`Saved ${savedTicker}.html. GitHub Pages updates in ~30s.`, "ok");
+
+        // Automatically re-check reports.json after rebuild window
+        setTimeout(() => loadReports(), 30000);
+      } catch (err) {
+        setStatus(`Error: ${err.message}`, "error");
+      } finally {
+        saveBtn.disabled = false;
       }
     }
 
-    function toggleManual() {
-      const box = document.getElementById('manualBox');
-      box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+    async function deleteReport(ticker, file, event) {
+      event.stopPropagation();
+      if (!confirm(`Delete ${ticker} (${file}) from the dashboard and GitHub repo?`)) return;
+
+      setStatus(`Deleting ${ticker}...`);
+      try {
+        const res = await fetch(`${WORKER_API_URL}/api/delete`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ticker, file })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Delete failed");
+
+        const card = event.target.closest("[data-ticker]");
+        if (card) card.remove();
+
+        const countEl = document.getElementById("reportCount");
+        countEl.textContent = document.querySelectorAll(".report-card").length;
+
+        if (activeTicker === ticker) {
+          activeTicker = null;
+          document.getElementById("deckFrame").style.display = "none";
+          document.getElementById("emptyState").style.display = "flex";
+          document.getElementById("viewerTitle").textContent = "Select a report or generate a new ticker";
+          document.getElementById("openTabLink").style.display = "none";
+        }
+
+        setStatus(`Deleted ${ticker}. GitHub Pages syncs in ~30s.`, "ok");
+      } catch (err) {
+        setStatus(`Error: ${err.message}`, "error");
+      }
     }
 
-    function previewAndSaveManual() {
-      const ticker = document.getElementById('mTicker').value.toUpperCase().trim();
-      const verdict = document.getElementById('mVerdict').value.trim() || 'WATCH';
-      const html = document.getElementById('mHtml').value;
-      if (!ticker || !html) return setStatus('Ticker and HTML are required.');
-
-      activeDraft = { ticker, verdict, html };
-      document.getElementById('viewerTitle').textContent = `${ticker} — Manual Upload Preview`;
-      document.getElementById('deckFrame').srcdoc = html;
-      document.getElementById('saveGitHubBtn').style.display = 'block';
-      setStatus(`Previewing ${ticker}. Click "Save Report to GitHub" above.`);
-    }
-
-    function setStatus(msg) {
-      document.getElementById('status').textContent = msg;
-    }
+    document.getElementById("tickerInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") generateReport();
+    });
 
     loadReports();
   </script>
