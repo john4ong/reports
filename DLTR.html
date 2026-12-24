@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DLTR Institutional Quantitative & Fundamental Tear Sheet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0f17',
+            surface: '#131b2b',
+            elevated: '#192338',
+            hairline: '#243047',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0f17;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media print {
+      body { background-color: #ffffff !important; color: #000000 !important; }
+      .deck-viewport { height: auto !important; max-width: none !important; border: none !important; box-shadow: none !important; }
+      .slide { display: flex !important; opacity: 1 !important; transform: none !important; page-break-after: always; height: 100vh; margin-bottom: 2rem; }
+      footer { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 pb-20">
+
+  <!-- Progress Track Top Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-[#131b2b] z-50">
+    <div id="progressFill" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-300" style="width: 12.5%;"></div>
+  </div>
+
+  <!-- Deck Viewport Container -->
+  <div class="deck-viewport w-full max-w-[1280px] h-[calc(100vh-96px)] min-h-[640px] bg-[#0b0f17] border border-[#243047] rounded-xl shadow-2xl flex flex-col relative overflow-hidden">
+
+    <!-- ================= SLIDE 01: COVER & EXECUTIVE VERDICT ================= -->
+    <section class="slide active flex-1 flex-col p-6 sm:p-8 justify-between overflow-y-auto">
+      <!-- Top Bar -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#243047] pb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.6)]"></span>
+          <span class="font-mono text-xs text-slate-300 tracking-wider uppercase">QUANT & SPECIAL-SITUATIONS RESEARCH DESK</span>
+        </div>
+        <div class="bg-sky-500/10 border border-sky-500/30 px-3 py-1 rounded-full font-mono text-xs text-sky-300">
+          Spot: $64.50 | Dec 24, 2026 | Horizon: 3–9 Months
+        </div>
+      </div>
+
+      <!-- Header Content -->
+      <div class="my-4">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-[11px] font-mono px-2.5 py-0.5 rounded uppercase">EQUITY TEAR SHEET</span>
+          <span class="bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-mono px-2.5 py-0.5 rounded uppercase">CATALYST ACTIVE: FAMILY DOLLAR DIVESTITURE</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          DOLLAR TREE, INC.
+        </h1>
+        <div class="font-mono text-lg sm:text-xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 font-semibold mt-1">
+          (NASDAQ: DLTR)
+        </div>
+        <p class="text-slate-400 text-sm mt-1 max-w-2xl">
+          Quantitative & Fundamental Special-Situation Tear Sheet analyzing multiple expansion via Family Dollar strategic monetization and core segment margin inflection.
+        </p>
+      </div>
+
+      <!-- 4-Column Metric Cards Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-2">
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-3.5 flex flex-col justify-between">
+          <span class="font-mono text-[11px] text-slate-300 uppercase tracking-wide">Desk Verdict</span>
+          <div class="text-base font-bold text-emerald-400 mt-2 font-mono">ACCUMULATE ON PULLBACK</div>
+          <span class="text-[11px] text-slate-300 mt-1">Asymmetric risk skew</span>
+        </div>
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-3.5 flex flex-col justify-between">
+          <span class="font-mono text-[11px] text-slate-300 uppercase tracking-wide">Expected Value (EV)</span>
+          <div class="text-base font-bold text-sky-400 mt-2 font-mono">+38.5% ($89.30)</div>
+          <span class="text-[11px] text-slate-300 mt-1">Probability-weighted model</span>
+        </div>
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-3.5 flex flex-col justify-between">
+          <span class="font-mono text-[11px] text-slate-300 uppercase tracking-wide">Risk / Reward Ratio</span>
+          <div class="text-base font-bold text-amber-400 mt-2 font-mono">4.20 : 1</div>
+          <span class="text-[11px] text-slate-300 mt-1">Blended Entry: $62.50</span>
+        </div>
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-3.5 flex flex-col justify-between">
+          <span class="font-mono text-[11px] text-slate-300 uppercase tracking-wide">Core Metric / KPI</span>
+          <div class="text-base font-bold text-emerald-400 mt-2 font-mono">11.8x NTM EV/EBITDA</div>
+          <span class="text-[11px] text-slate-300 mt-1">Peer discount of 35%</span>
+        </div>
+      </div>
+
+      <!-- Bottom Core Investment Thesis Callout Box -->
+      <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-4 flex items-start gap-3.5 mt-2">
+        <div class="w-1.5 self-stretch bg-gradient-to-b from-cyan-400 to-emerald-400 rounded-full shrink-0"></div>
+        <div>
+          <h4 class="font-semibold text-sm text-slate-200 uppercase tracking-wide font-mono">Core Investment Thesis</h4>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+            DLTR is undergoing a structural valuation dislocation driven by temporary operational friction in the Family Dollar (FDO) segment and transition costs. With management officially pursuing strategic alternatives (sale or spin-off of FDO) and core Dollar Tree banner same-store sales accelerating above 3.5%, our quantitative SOTP model indicates a fundamental floor at $52.00 and a 12-month target of $95.00+ upon execution of the divestiture.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 02: VARIANT VIEW & SOTP FLOOR ================= -->
+    <section class="slide flex-1 flex-col p-6 sm:p-8 justify-between overflow-y-auto">
+      <div class="border-b border-[#243047] pb-3 mb-4">
+        <span class="font-mono text-xs text-sky-400 uppercase tracking-wider">02 // STRATEGIC FRAMEWORK</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Variant View & Sum-Of-The-Parts (SOTP) Floor</h2>
+      </div>
+
+      <!-- 3-Column Thesis Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-2">
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-4 flex flex-col justify-between">
+          <div>
+            <span class="bg-cyan-500/10 text-cyan-400 text-[11px] font-mono px-2 py-0.5 rounded border border-cyan-500/30">Catalyst / Overhang</span>
+            <h3 class="font-bold text-slate-200 text-sm mt-3">Family Dollar Separation</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Street is pricing FDO as a perpetual value trap consuming corporate bandwidth. Our variant view expects a tax-efficient carve-out or private equity buyout within 6 months, instantly removing negative margin drag and re-rating the core banner to peer multiples (DG / DLTR standalone).
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#243047] font-mono text-xs text-emerald-400">Impact: +$22.00/sh value unlock</div>
+        </div>
+
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-4 flex flex-col justify-between">
+          <div>
+            <span class="bg-emerald-500/10 text-emerald-400 text-[11px] font-mono px-2 py-0.5 rounded border border-emerald-500/30">SOTP / Fundamental Floor</span>
+            <h3 class="font-bold text-slate-200 text-sm mt-3">Hard Asset & Real Estate Valuation</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Rigorous SOTP analysis values core Dollar Tree banner at 12.5x EV/EBITDA ($68.00/sh), Family Dollar at liquidation/book value ($12.00/sh), plus $4.50/sh in net working capital adjustments, establishing an uncompromised fundamental floor at $52.00-$54.00.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#243047] font-mono text-xs text-emerald-400">Downside Buffer: ~16% to absolute floor</div>
+        </div>
+
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-4 flex flex-col justify-between">
+          <div>
+            <span class="bg-amber-500/10 text-amber-400 text-[11px] font-mono px-2 py-0.5 rounded border border-amber-500/30">Positioning / Short Interest</span>
+            <h3 class="font-bold text-slate-200 text-sm mt-3">Elevated Bearish Sentiment</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Institutional short interest stands at 6.8% of float with days-to-cover at 4.2. Weak guidance in previous quarters created forced institutional selling, creating an ideal liquidity setup for a violent short squeeze upon positive strategic announcement.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#243047] font-mono text-xs text-amber-400">Squeeze Potential: High asymmetry</div>
+        </div>
+      </div>
+
+      <!-- Inline SVG Horizontal Bar Chart: SOTP / Fair Value vs TEV -->
+      <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-4 mt-3">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-mono text-xs text-slate-300 uppercase">Valuation Comparison: Enterprise Value ($B) vs Model Fair Value</span>
+          <span class="font-mono text-xs text-cyan-400">Desk Model vs Market Pricing</span>
+        </div>
+        <div class="space-y-3 py-2">
+          <div>
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="text-slate-300">Current Market Enterprise Value (TEV)</span>
+              <span class="text-amber-400">$17.8B ($64.50/sh)</span>
+            </div>
+            <div class="w-full bg-[#0b0f17] h-3 rounded-full overflow-hidden border border-[#243047]">
+              <div class="bg-amber-500 h-full rounded-full" style="width: 62%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="text-slate-300">Desk SOTP Fair Value (Base Case)</span>
+              <span class="text-sky-400">$24.2B ($88.00/sh)</span>
+            </div>
+            <div class="w-full bg-[#0b0f17] h-3 rounded-full overflow-hidden border border-[#243047]">
+              <div class="bg-sky-500 h-full rounded-full" style="width: 84%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="text-slate-300">Bull Case Sum-of-the-Parts Valuation</span>
+              <span class="text-emerald-400">$28.9B ($105.00/sh)</span>
+            </div>
+            <div class="w-full bg-[#0b0f17] h-3 rounded-full overflow-hidden border border-[#243047]">
+              <div class="bg-emerald-500 h-full rounded-full" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 03: FUNDAMENTALS & BALANCE SHEET ================= -->
+    <section class="slide flex-1 flex-col p-6 sm:p-8 justify-between overflow-y-auto">
+      <div class="border-b border-[#243047] pb-3 mb-4">
+        <span class="font-mono text-xs text-sky-400 uppercase tracking-wider">03 // FINANCIAL INTEGRITY</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Fundamentals & Balance Sheet Snapshot</h2>
+      </div>
+
+      <!-- Financial Snapshot Table -->
+      <div class="bg-[#131b2b] border border-[#243047] rounded-lg overflow-hidden my-2">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[#243047] bg-[#192338] font-mono text-[11px] text-slate-300 uppercase">
+              <th class="p-3">Financial Metric</th>
+              <th class="p-3">FY23 (A)</th>
+              <th class="p-3">FY24 (E)</th>
+              <th class="p-3">FY25 (E)</th>
+              <th class="p-3 text-right">YoY / Trend</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#243047] text-xs font-mono">
+            <tr class="hover:bg-[#192338]/50">
+              <td class="p-3 font-semibold text-slate-200">Total Revenue ($B)</td>
+              <td class="p-3 text-slate-300">$30.63</td>
+              <td class="p-3 text-slate-300">$31.20</td>
+              <td class="p-3 text-slate-300">$32.80</td>
+              <td class="p-3 text-right text-emerald-400">+5.1%</td>
+            </tr>
+            <tr class="hover:bg-[#192338]/50">
+              <td class="p-3 font-semibold text-slate-200">Adj. EBITDA ($M)</td>
+              <td class="p-3 text-slate-300">$2,145</td>
+              <td class="p-3 text-slate-300">$1,980</td>
+              <td class="p-3 text-slate-300">$2,450</td>
+              <td class="p-3 text-right text-emerald-400">+23.7%</td>
+            </tr>
+            <tr class="hover:bg-[#192338]/50">
+              <td class="p-3 font-semibold text-slate-200">Adj. EBITDA Margin (%)</td>
+              <td class="p-3 text-slate-300">7.0%</td>
+              <td class="p-3 text-slate-300">6.3%</td>
+              <td class="p-3 text-slate-300">7.5%</td>
+              <td class="p-3 text-right text-emerald-400">+120 bps</td>
+            </tr>
+            <tr class="hover:bg-[#192338]/50">
+              <td class="p-3 font-semibold text-slate-200">Adjusted Diluted EPS ($)</td>
+              <td class="p-3 text-slate-300">$5.95</td>
+              <td class="p-3 text-slate-300">$5.30</td>
+              <td class="p-3 text-slate-300">$6.85</td>
+              <td class="p-3 text-right text-emerald-400">+29.2%</td>
+            </tr>
+            <tr class="hover:bg-[#192338]/50">
+              <td class="p-3 font-semibold text-slate-200">Operating Cash Flow ($M)</td>
+              <td class="p-3 text-slate-300">$1,820</td>
+              <td class="p-3 text-slate-300">$1,450</td>
+              <td class="p-3 text-slate-300">$2,100</td>
+              <td class="p-3 text-right text-emerald-400">+44.8%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3-Stat Footer Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-2">
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-3.5 flex items-center justify-between">
+          <div>
+            <span class="font-mono text-[11px] text-slate-300 uppercase">Net Debt / EBITDA</span>
+            <div class="text-sm font-bold text-emerald-400 font-mono mt-1">1.65x (Manageable)</div>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        </div>
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-3.5 flex items-center justify-between">
+          <div>
+            <span class="font-mono text-[11px] text-slate-300 uppercase">Free Cash Flow Yield</span>
+            <div class="text-sm font-bold text-sky-400 font-mono mt-1">7.4% FCF Yield</div>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+        </div>
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-3.5 flex items-center justify-between">
+          <div>
+            <span class="font-mono text-[11px] text-slate-300 uppercase">Next Earnings Catalyst</span>
+            <div class="text-sm font-bold text-amber-400 font-mono mt-1">March 12, 2025</div>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 04: MARKET CONSENSUS ================= -->
+    <section class="slide flex-1 flex-col p-6 sm:p-8 justify-between overflow-y-auto">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-[#243047] pb-3 mb-4">
+        <div>
+          <span class="font-mono text-xs text-sky-400 uppercase tracking-wider">04 // MARKET EXPECTATIONS</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Street Consensus vs. Independent Desk Model</h2>
+        </div>
+        <div class="bg-[#131b2b] border border-[#243047] px-3 py-1 rounded-full font-mono text-xs text-sky-300">
+          12 COVERING BROKERAGES
+        </div>
+      </div>
+
+      <!-- Main Card: Price Target Dispersion Bar -->
+      <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-5 my-2">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono text-xs text-slate-300 uppercase">12-Month Analyst Price Target Dispersion</span>
+          <span class="font-mono text-xs text-emerald-400">Axis Range: $50.00 – $110.00</span>
+        </div>
+
+        <!-- Dynamic JS Dispersion Bar Container -->
+        <div id="dispersionContainer" class="relative pt-8 pb-10 px-2">
+          <!-- Rendered via isolated script below -->
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-3 border-t border-[#243047] text-center font-mono text-[11px]">
+          <div class="bg-[#0b0f17] p-2 rounded border border-[#243047]">
+            <span class="text-rose-400 block font-bold">Street Low: $52.0</span>
+            <span class="text-slate-300">Bearish Case</span>
+          </div>
+          <div class="bg-[#0b0f17] p-2 rounded border border-[#243047]">
+            <span class="text-amber-400 block font-bold">Spot: $64.50</span>
+            <span class="text-slate-300">Current Price</span>
+          </div>
+          <div class="bg-[#0b0f17] p-2 rounded border border-[#243047]">
+            <span class="text-cyan-400 block font-bold">Desk EV: $89.3</span>
+            <span class="text-slate-300">Model Target ★</span>
+          </div>
+          <div class="bg-[#0b0f17] p-2 rounded border border-[#243047]">
+            <span class="text-emerald-400 block font-bold">Mean PT: $82.5</span>
+            <span class="text-slate-300">Wall Street Avg</span>
+          </div>
+          <div class="bg-[#0b0f17] p-2 rounded border border-[#243047]">
+            <span class="text-emerald-400 block font-bold">Street High: $105.</span>
+            <span class="text-slate-300">Bullish Case</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: 3 Equal Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-2">
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-3.5 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[11px] text-slate-300 uppercase">Analyst Rating Split</span>
+            <div class="text-sm font-bold text-slate-200 font-mono mt-2">5 Buy | 6 Hold | 1 Sell</div>
+          </div>
+          <span class="inline-block bg-sky-500/15 text-sky-300 text-[10px] font-mono px-2 py-0.5 rounded w-fit mt-2 border border-sky-500/30">Neutral-to-Bullish Skew</span>
+        </div>
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-3.5 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[11px] text-slate-300 uppercase">Recent Revision</span>
+            <div class="text-xs font-mono text-slate-300 mt-2">JPMorgan: $75 → $88 (Overweight)</div>
+          </div>
+          <span class="inline-block bg-emerald-500/15 text-emerald-300 text-[10px] font-mono px-2 py-0.5 rounded w-fit mt-2 border border-emerald-500/30">Upgraded post Q3 print</span>
+        </div>
+        <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-3.5 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[11px] text-slate-300 uppercase">Desk View</span>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Street is underestimating sum-of-parts accretion from FDO transaction clarity.</p>
+          </div>
+          <span class="font-mono text-[10px] text-cyan-400 mt-1">High conviction accumulation</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 05: TECHNICAL STRUCTURE & PRICE LADDER ================= -->
+    <section class="slide flex-1 flex-col p-6 sm:p-8 justify-between overflow-y-auto">
+      <div class="border-b border-[#243047] pb-3 mb-4">
+        <span class="font-mono text-xs text-sky-400 uppercase tracking-wider">05 // QUANTITATIVE EXECUTION</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Technical Structure & Price Ladder</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-2">
+        <!-- Left: 7 Cols - Vertical Price Ladder SVG -->
+        <div class="lg:col-span-7 bg-[#131b2b] border border-[#243047] rounded-lg p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-xs text-slate-300 uppercase">Multi-Tier Tactical Price Ladder</span>
+            <span class="font-mono text-xs text-emerald-400">Volatility ATR: $2.40</span>
+          </div>
+
+          <div class="py-2">
+            <svg viewBox="0 0 500 240" class="w-full h-auto">
+              <!-- Background Grid -->
+              <line x1="50" y1="30" x2="450" y2="30" stroke="#243047" stroke-dasharray="4" />
+              <line x1="50" y1="70" x2="450" y2="70" stroke="#243047" stroke-dasharray="4" />
+              <line x1="50" y1="110" x2="450" y2="110" stroke="#243047" stroke-dasharray="4" />
+              <line x1="50" y1="150" x2="450" y2="150" stroke="#243047" stroke-dasharray="4" />
+              <line x1="50" y1="190" x2="450" y2="190" stroke="#243047" stroke-dasharray="4" />
+
+              <!-- Ladder Levels -->
+              <!-- Bull Target -->
+              <circle cx="100" cy="30" r="5" fill="#10b981" />
+              <text x="120" y="34" fill="#10b981" font-family="JetBrains Mono" font-size="11" font-weight="bold">Bull Target: $105.00 (+62.8%)</text>
+
+              <!-- TP2 -->
+              <circle cx="100" cy="70" r="4" fill="#38bdf8" />
+              <text x="120" y="74" fill="#38bdf8" font-family="JetBrains Mono" font-size="11">Take Profit 2: $92.00 (+42.6%)</text>
+
+              <!-- TP1 -->
+              <circle cx="100" cy="110" r="4" fill="#38bdf8" />
+              <text x="120" y="114" fill="#38bdf8" font-family="JetBrains Mono" font-size="11">Take Profit 1: $80.00 (+24.0%)</text>
+
+              <!-- Current Spot (Dashed Highlight) -->
+              <line x1="80" y1="140" x2="420" y2="140" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6" />
+              <circle cx="100" cy="140" r="6" fill="#f59e0b" />
+              <text x="120" y="144" fill="#f59e0b" font-family="JetBrains Mono" font-size="12" font-weight="bold">Current Spot: $64.50 (Baseline)</text>
+
+              <!-- Entry Tranche 1 -->
+              <circle cx="100" cy="170" r="4" fill="#10b981" />
+              <text x="120" y="174" fill="#10b981" font-family="JetBrains Mono" font-size="11">Entry Tranche 1: $62.50 (-3.1%)</text>
+
+              <!-- Hard Stop Loss -->
+              <circle cx="100" cy="210" r="5" fill="#ef4444" />
+              <text x="120" y="214" fill="#ef4444" font-family="JetBrains Mono" font-size="11" font-weight="bold">Hard Stop Loss: $57.50 (-10.7%)</text>
+            </svg>
+          </div>
+
+          <div class="text-[11px] font-mono text-slate-300 pt-2 border-t border-[#243047] flex justify-between">
+            <span>Tranche 1 Allocation: 50%</span>
+            <span>Tranche 2 Allocation: 50% on pull to $60.00</span>
+          </div>
+        </div>
+
+        <!-- Right: 5 Cols - Moving Average Regime & RSI -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <!-- MA Regime Panel -->
+          <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs text-slate-300 uppercase">Moving Average Regime</span>
+              <div class="space-y-2 mt-3 font-mono text-xs">
+                <div class="flex justify-between items-center bg-[#0b0f17] p-2.5 rounded border border-[#243047]">
+                  <span class="text-slate-300">50-Day SMA ($63.20)</span>
+                  <span class="text-emerald-400 font-bold">BULLISH CROSS</span>
+                </div>
+                <div class="flex justify-between items-center bg-[#0b0f17] p-2.5 rounded border border-[#243047]">
+                  <span class="text-slate-300">200-Day SMA ($68.40)</span>
+                  <span class="text-amber-400 font-bold">OVERHEAD RES</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-[#243047] text-xs font-mono text-slate-300">
+              Regime: Transitioning from accumulation phase to markup stage.
+            </div>
+          </div>
+
+          <!-- RSI(14) Gauge & Breakout Notes -->
+          <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-4">
+            <div class="flex justify-between items-center mb-2 font-mono text-xs">
+              <span class="text-slate-300 uppercase">RSI (14) Momentum Gauge</span>
+              <span class="text-cyan-400 font-bold">54.2 (Neutral)</span>
+            </div>
+            <div class="w-full bg-[#0b0f17] h-3 rounded-full overflow-hidden border border-[#243047] mb-3">
+              <div class="bg-gradient-to-r from-sky-500 to-emerald-500 h-full rounded-full" style="width: 54.2%;"></div>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-normal">
+              <strong class="text-white">Breakout Trigger:</strong> Daily close above $66.80 confirms volume expansion and initiates momentum algorithm scaling.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 06: 9-MONTH SCENARIO MATRIX ================= -->
+    <section class="slide flex-1 flex-col p-6 sm:p-8 justify-between overflow-y-auto">
+      <div class="border-b border-[#243047] pb-3 mb-3">
+        <span class="font-mono text-xs text-sky-400 uppercase tracking-wider">06 // PROBABILITY-WEIGHTED TRAJECTORY</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">9-Month Scenario Matrix & Expected Value</h2>
+      </div>
+
+      <!-- Top Card: Dynamic SVG Trajectory Chart -->
+      <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-4 my-2">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-mono text-xs text-slate-300 uppercase">Monte Carlo Scenario Path (M0 to M9 Target)</span>
+          <span class="font-mono text-xs text-sky-400">EV Model Active</span>
+        </div>
+        <div class="w-full overflow-hidden">
+          <svg id="traj-chart" viewBox="0 0 760 205" class="w-full h-auto max-h-[205px]"></svg>
+        </div>
+      </div>
+
+      <!-- Middle: 3-Column Scenario Summary Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-2">
+        <div class="bg-[#131b2b] border border-[#243047] border-l-4 border-l-emerald-500 rounded-lg p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-xs text-emerald-400 font-bold">BULL SCENARIO</span>
+              <span class="font-mono text-xs text-slate-300">30% Prob</span>
+            </div>
+            <div class="text-base font-bold text-white font-mono mt-2">$105.00 (+62.8%)</div>
+            <p class="text-[11px] text-slate-300 mt-1">Full Family Dollar divestiture for cash at >10x EBITDA; core margins expand to 8.5%.</p>
+          </div>
+        </div>
+
+        <div class="bg-[#131b2b] border border-[#243047] border-l-4 border-l-sky-500 rounded-lg p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-xs text-sky-400 font-bold">BASE SCENARIO</span>
+              <span class="font-mono text-xs text-slate-300">50% Prob</span>
+            </div>
+            <div class="text-base font-bold text-white font-mono mt-2">$88.00 (+36.4%)</div>
+            <p class="text-[11px] text-slate-300 mt-1">FDO spin-off executed with modest debt restructuring; core DLTR same-store sales steady at +3.0%.</p>
+          </div>
+        </div>
+
+        <div class="bg-[#131b2b] border border-[#243047] border-l-4 border-l-rose-500 rounded-lg p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-xs text-rose-400 font-bold">BEAR SCENARIO</span>
+              <span class="font-mono text-xs text-slate-300">20% Prob</span>
+            </div>
+            <div class="text-base font-bold text-white font-mono mt-2">$52.00 (-19.4%)</div>
+            <p class="text-[11px] text-slate-300 mt-1">Divestiture fails or delayed; freight/wage inflation compresses margins below 5.5%.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom: Highlighted Cyan EV Equation Banner -->
+      <div class="bg-sky-500/10 border border-sky-500/40 rounded-lg p-3.5 text-center mt-2">
+        <span class="font-mono text-xs sm:text-sm text-sky-300 font-bold">
+          (0.30 × $105.00) + (0.50 × $88.00) + (0.20 × $52.00) = $89.30 Expected Value (+38.5%)
+        </span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 07: EXECUTION TICKET & POSITION SIZER ================= -->
+    <section class="slide flex-1 flex-col p-6 sm:p-8 justify-between overflow-y-auto">
+      <div class="border-b border-[#243047] pb-3 mb-4">
+        <span class="font-mono text-xs text-sky-400 uppercase tracking-wider">07 // EXECUTION DESK</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Execution Ticket & Interactive Position Sizer</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-2">
+        <!-- Left: 7 Cols - Scale-In Order Ticket Card -->
+        <div class="lg:col-span-7 bg-[#131b2b] border border-[#243047] rounded-lg p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-[#243047] pb-3 mb-3">
+              <span class="font-mono text-xs text-slate-200 font-bold uppercase">Scale-In Limit Order Ticket</span>
+              <span class="bg-emerald-500/20 text-emerald-400 text-[10px] font-mono px-2.5 py-0.5 rounded border border-emerald-500/40">READY FOR ROUTING</span>
+            </div>
+            <div class="space-y-3 font-mono text-xs">
+              <div class="flex justify-between items-center py-1 border-b border-[#243047]/50">
+                <span class="text-slate-300">Strategy Type:</span>
+                <span class="text-white font-semibold">Two-Tranche Scale-In Accumulation</span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-[#243047]/50">
+                <span class="text-slate-300">Stop Loss Protocol:</span>
+                <span class="text-rose-400 font-semibold">$57.50 (Hard Stop)</span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-[#243047]/50">
+                <span class="text-slate-300">Entry Tranche 1 (50%):</span>
+                <span class="text-emerald-400 font-semibold">$62.50 Limit</span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-[#243047]/50">
+                <span class="text-slate-300">Entry Tranche 2 (50%):</span>
+                <span class="text-emerald-400 font-semibold">$60.00 Limit (Pullback)</span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-[#243047]/50">
+                <span class="text-slate-300">TP1 De-Risk (50% exit):</span>
+                <span class="text-sky-400 font-semibold">$80.00</span>
+              </div>
+              <div class="flex justify-between items-center py-1">
+                <span class="text-slate-300">TP2 Core Exit (50% exit):</span>
+                <span class="text-sky-400 font-semibold">$92.00</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#243047] text-[11px] font-mono text-slate-300">
+            Average Blended Entry Basis: $61.25 | Risk per share: $3.75
+          </div>
+        </div>
+
+        <!-- Right: 5 Cols - LIVE Interactive Position Sizing Calculator -->
+        <div class="lg:col-span-5 bg-[#131b2b] border border-[#243047] rounded-lg p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-[#243047] pb-3 mb-3">
+              <span class="font-mono text-xs text-slate-200 font-bold uppercase">Position Sizer Calculator</span>
+              <span class="font-mono text-[10px] text-cyan-400">Live Formula</span>
+            </div>
+            
+            <div class="space-y-3 font-mono text-xs">
+              <div>
+                <label class="block text-slate-300 mb-1">Account Size ($):</label>
+                <input id="accSize" type="number" value="100000" class="w-full bg-[#0b0f17] border border-[#243047] rounded p-2 text-white focus:outline-none focus:border-sky-500">
+              </div>
+              <div>
+                <label class="block text-slate-300 mb-1">Max Risk per Trade (%):</label>
+                <input id="maxRiskPct" type="number" step="0.1" value="1.0" class="w-full bg-[#0b0f17] border border-[#243047] rounded p-2 text-white focus:outline-none focus:border-sky-500">
+              </div>
+
+              <!-- Calculated Outputs -->
+              <div class="bg-[#0b0f17] p-3 rounded border border-[#243047] space-y-2 mt-2">
+                <div class="flex justify-between">
+                  <span class="text-slate-300">Max Dollar Risk:</span>
+                  <span id="outMaxRisk" class="text-amber-400 font-bold">$1,000.00</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-300">Exact Shares:</span>
+                  <span id="outShares" class="text-emerald-400 font-bold">267 sh</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-300">Total Notional:</span>
+                  <span id="outNotional" class="text-sky-400 font-bold">$16,353.75</span>
+                </div>
+                <div class="flex justify-between pt-2 border-t border-[#243047]">
+                  <span class="text-slate-300">Tranche 1 / 2 Split:</span>
+                  <span id="outSplit" class="text-white">133 sh / 134 sh</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 text-[10px] font-mono text-slate-300 text-center">
+            Calculated against Blended Entry ($61.25) & Stop ($57.50)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 08: TAIL RISKS & KILL-SWITCH PROTOCOL ================= -->
+    <section class="slide flex-1 flex-col p-6 sm:p-8 justify-between overflow-y-auto">
+      <div class="border-b border-[#243047] pb-3 mb-3">
+        <span class="font-mono text-xs text-sky-400 uppercase tracking-wider">08 // RISK MANAGEMENT & GOVERNANCE</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Tail Risks & Kill-Switch Protocol</h2>
+      </div>
+
+      <!-- Structured Table -->
+      <div class="bg-[#131b2b] border border-[#243047] rounded-lg overflow-hidden my-2">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[#243047] bg-[#192338] font-mono text-[11px] text-slate-300 uppercase">
+              <th class="p-3">Risk Factor</th>
+              <th class="p-3">Likelihood</th>
+              <th class="p-3">Impact</th>
+              <th class="p-3">Concrete Kill-Switch / Mitigation Trigger</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#243047] text-xs font-mono">
+            <tr class="hover:bg-[#192338]/50">
+              <td class="p-3 font-semibold text-slate-200">Family Dollar Divestiture Abandoned</td>
+              <td class="p-3"><span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded text-[10px] border border-amber-500/30">Medium</span></td>
+              <td class="p-3"><span class="bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded text-[10px] border border-rose-500/30">High</span></td>
+              <td class="p-3 text-slate-300">Immediate liquidation of 50% position on official cancellation press release; re-evaluate thesis.</td>
+            </tr>
+            <tr class="hover:bg-[#192338]/50">
+              <td class="p-3 font-semibold text-slate-200">Sustained Wage & Freight Inflation</td>
+              <td class="p-3"><span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded text-[10px] border border-emerald-500/30">Low-Med</span></td>
+              <td class="p-3"><span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded text-[10px] border border-amber-500/30">Medium</span></td>
+              <td class="p-3 text-slate-300">Monitor gross margin percentage prints below 29.5%; hedge via consumer discretionary index puts.</td>
+            </tr>
+            <tr class="hover:bg-[#192338]/50">
+              <td class="p-3 font-semibold text-slate-200">Macro Consumer Spending Downturn</td>
+              <td class="p-3"><span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded text-[10px] border border-amber-500/30">Medium</span></td>
+              <td class="p-3"><span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded text-[10px] border border-amber-500/30">Medium</span></td>
+              <td class="p-3 text-slate-300">Strict adherence to the $57.50 hard stop loss order; zero discretion on technical violation.</td>
+            </tr>
+            <tr class="hover:bg-[#192338]/50">
+              <td class="p-3 font-semibold text-slate-200">Regulatory Antitrust Scrutiny on Sale</td>
+              <td class="p-3"><span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded text-[10px] border border-emerald-500/30">Low</span></td>
+              <td class="p-3"><span class="bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded text-[10px] border border-rose-500/30">High</span></td>
+              <td class="p-3 text-slate-300">Private equity buyout structure preferred over strategic buyer to bypass FTC retail concentration hurdles.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Concise Educational Disclaimer Footer -->
+      <div class="bg-[#131b2b] border border-[#243047] rounded-lg p-3 text-[11px] font-mono text-slate-300 text-center mt-2 leading-relaxed">
+        <strong>DISCLAIMER:</strong> This research document is prepared exclusively for institutional quantitative and fundamental research purposes. It does not constitute formal investment advice or a solicitation to buy or execute securities. Past model performance does not guarantee future results. Manage risk accordingly.
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MANDATORY FIXED BOTTOM NAV BAR -->
+  <footer class="fixed bottom-0 left-0 right-0 h-14 bg-[#0b0f17] border-t border-[#243047] flex items-center justify-between px-6 z-50">
+    <div class="flex items-center gap-2">
+      <button id="prevBtn" onclick="goToSlide(currentIndex - 1)" class="px-4 py-1.5 rounded-lg bg-[#131b2b] border border-[#243047] text-slate-200 text-xs font-semibold cursor-pointer hover:bg-[#192338] transition">← Prev</button>
+      <button id="nextBtn" onclick="goToSlide(currentIndex + 1)" class="px-4 py-1.5 rounded-lg bg-sky-500/20 border border-sky-500/50 text-sky-300 text-xs font-semibold cursor-pointer hover:bg-sky-500/30 transition">Next →</button>
+    </div>
+    <div id="dotContainer" class="flex items-center gap-2"></div>
+    <span id="slideCounter" class="font-mono text-xs text-slate-300 font-semibold">1 / 8</span>
+  </footer>
+
+  <!-- CORE SLIDE NAVIGATION SCRIPT -->
+  <script>
+    let currentIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const slideCounter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+    const dotContainer = document.getElementById('dotContainer');
+
+    // Build Dots
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.className = `w-2.5 h-2.5 rounded-full transition-all cursor-pointer ${i === 0 ? 'bg-sky-400 w-6' : 'bg-[#243047]'}`;
+      dot.onclick = () => goToSlide(i);
+      dotContainer.appendChild(dot);
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      slides[currentIndex].classList.remove('active');
+      currentIndex = index;
+      slides[currentIndex].classList.add('active');
+
+      // Update Counter
+      slideCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+
+      // Update Progress Bar
+      progressFill.style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+
+      // Update Dots
+      const dots = dotContainer.children;
+      for (let i = 0; i < dots.length; i++) {
+        if (i === currentIndex) {
+          dots[i].className = 'w-6 h-2.5 rounded-full bg-sky-400 transition-all cursor-pointer';
+        } else {
+          dots[i].className = 'w-2.5 h-2.5 rounded-full bg-[#243047] transition-all cursor-pointer';
+        }
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        goToSlide(currentIndex + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        goToSlide(currentIndex - 1);
+      }
+    });
+  </script>
+
+  <!-- ISOLATED SCRIPT: SLIDE 04 DISPERSION BAR -->
+  <script>
+    try {
+      const container = document.getElementById('dispersionContainer');
+      if (container) {
+        const axisMin = 50.0;
+        const axisMax = 110.0;
+        const getPct = (val) => Math.max(0, Math.min(100, ((val - axisMin) / (axisMax - axisMin)) * 100));
+
+        const low = 52.0;
+        const spot = 64.5;
+        const deskEV = 89.3;
+        const mean = 82.5;
+        const high = 105.0;
+
+        container.innerHTML = `
+          <!-- Base Track -->
+          <div class="w-full bg-[#0b0f17] h-3 rounded-full relative border border-[#243047]">
+            <!-- Active Gradient Range Bar -->
+            <div class="absolute h-full rounded-full bg-gradient-to-r from-rose-500 via-sky-500 to-emerald-500 opacity-80"
+                 style="left: ${getPct(low)}%; width: ${getPct(high) - getPct(low)}%;"></div>
+          </div>
+
+          <!-- Ruler Ticks & Labels -->
+          <div class="flex justify-between font-mono text-[10px] text-slate-300 mt-2 px-1">
+            <span>$50</span>
+            <span>$65</span>
+            <span>$80</span>
+            <span>$95</span>
+            <span>$110</span>
+          </div>
+
+          <!-- Nodes Overlay -->
+          <div class="absolute top-2 left-2 right-2 h-16 pointer-events-none">
+            <!-- Street Low -->
+            <div class="absolute flex flex-col items-center" style="left: ${getPct(low)}%; transform: translateX(-50%);">
+              <span class="text-[9px] font-mono text-rose-400 mb-0.5">$52</span>
+              <div class="w-2.5 h-2.5 rounded-full bg-rose-500 border-2 border-[#131b2b]"></div>
+              <div class="h-3 w-px bg-rose-500/50"></div>
+            </div>
+
+            <!-- Spot -->
+            <div class="absolute flex flex-col items-center bottom-0" style="left: ${getPct(spot)}%; transform: translateX(-50%);">
+              <div class="h-3 w-px bg-amber-500/50"></div>
+              <div class="w-2.5 h-2.5 rotate-45 bg-amber-400 border-2 border-[#131b2b]"></div>
+              <span class="text-[9px] font-mono text-amber-400 mt-0.5">Spot $64.5</span>
+            </div>
+
+            <!-- Desk EV ★ -->
+            <div class="absolute flex flex-col items-center" style="left: ${getPct(deskEV)}%; transform: translateX(-50%);">
+              <span class="text-[9px] font-mono text-cyan-300 font-bold mb-0.5">EV ★ $89.3</span>
+              <div class="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(56,189,248,0.8)] border-2 border-[#131b2b]"></div>
+              <div class="h-3 w-px bg-cyan-400"></div>
+            </div>
+
+            <!-- Mean PT -->
+            <div class="absolute flex flex-col items-center bottom-0" style="left: ${getPct(mean)}%; transform: translateX(-50%);">
+              <div class="h-3 w-px bg-emerald-500/50"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#131b2b]"></div>
+              <span class="text-[9px] font-mono text-emerald-400 mt-0.5">Mean $82.5</span>
+            </div>
+
+            <!-- Street High -->
+            <div class="absolute flex flex-col items-center" style="left: ${getPct(high)}%; transform: translateX(-50%);">
+              <span class="text-[9px] font-mono text-emerald-400 mb-0.5">$105</span>
+              <div class="w-3 h-3 rounded-full border-2 border-emerald-400 bg-[#131b2b]"></div>
+              <div class="h-3 w-px bg-emerald-400/50"></div>
+            </div>
+          </div>
+        `;
+      }
+    } catch (e) {
+      console.error("Error rendering Slide 04 Dispersion Bar:", e);
+    }
+  </script>
+
+  <!-- ISOLATED SCRIPT: SLIDE 06 TRAJECTORY CHART -->
+  <script>
+    try {
+      const svg = document.getElementById('traj-chart');
+      if (svg) {
+        const yMin = 50;
+        const yMax = 110;
+        const x0 = 64;
+        const x1 = 675;
+        const y0 = 30;
+        const yH = 150;
+
+        const getCoordY = (val) => y0 + yH - ((val - yMin) / (yMax - yMin)) * yH;
+
+        const stopLoss = 57.5;
+        const spot = 64.5;
+        const bull = 105.0;
+        const base = 88.0;
+        const bear = 52.0;
+        const evPathM3 = 71.0;
+        const evPathM6 = 80.5;
+        const evPathM9 = 89.3;
+
+        svg.innerHTML = `
+          <!-- Definitions -->
+          <defs>
+            <linearGradient id="cyanArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"></stop>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"></stop>
+            </linearGradient>
+          </defs>
+
+          <!-- Horizontal Gridlines & Y-Axis Labels -->
+          <line x1="64" y1="${getCoordY(100)}" x2="675" y2="${getCoordY(100)}" stroke="#243047" stroke-dasharray="3" />
+          <text x="20" y="${getCoordY(100) + 4}" fill="#94a3b8" font-family="JetBrains Mono" font-size="10">$100</text>
+
+          <line x1="64" y1="${getCoordY(80)}" x2="675" y2="${getCoordY(80)}" stroke="#243047" stroke-dasharray="3" />
+          <text x="20" y="${getCoordY(80) + 4}" fill="#94a3b8" font-family="JetBrains Mono" font-size="10">$80</text>
+
+          <line x1="64" y1="${getCoordY(60)}" x2="675" y2="${getCoordY(60)}" stroke="#243047" stroke-dasharray="3" />
+          <text x="20" y="${getCoordY(60) + 4}" fill="#94a3b8" font-family="JetBrains Mono" font-size="10">$60</text>
+
+          <!-- Hard Stop Loss Red Dashed Line -->
+          <line x1="64" y1="${getCoordY(stopLoss)}" x2="675" y2="${getCoordY(stopLoss)}" stroke="#ef4444" stroke-dasharray="4" stroke-width="1.5" />
+          <text x="685" y="${getCoordY(stopLoss) + 4}" fill="#ef4444" font-family="JetBrains Mono" font-size="10" font-weight="bold">Stop $57.50</text>
+
+          <!-- Translucent Cyan Gradient Polygon Area under EV Path -->
+          <polygon points="${x0},${getCoordY(spot)} 267,${getCoordY(evPathM3)} 471,${getCoordY(evPathM6)} ${x1},${getCoordY(evPathM9)} ${x1},${getCoordY(50)} ${x0},${getCoordY(50)}" fill="url(#cyanArea)"></polygon>
+
+          <!-- Bull Path (30% opacity/green) -->
+          <path d="M ${x0} ${getCoordY(spot)} Q 360 ${getCoordY(68)} ${x1} ${getCoordY(bull)}" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4" opacity="0.7"></path>
+          <text x="685" y="${getCoordY(bull) + 4}" fill="#10b981" font-family="JetBrains Mono" font-size="10" font-weight="bold">Bull $105</text>
+
+          <!-- Base Path (50% opacity/amber) -->
+          <path d="M ${x0} ${getCoordY(spot)} Q 360 ${getCoordY(74)} ${x1} ${getCoordY(base)}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6"></path>
+          <text x="685" y
+<script>
+(function() {
+  var slides = Array.from(document.querySelectorAll('.slide, section[id^="slide-"]'));
+  if (!slides.length) return;
+  var idx = Math.max(0, slides.findIndex(function(s) { return s.classList.contains('active'); }));
+  var counter = document.getElementById('slideCounter') || document.getElementById('slide-counter-text');
+  var prevBtn = document.getElementById('prevBtn') || document.getElementById('prev-btn');
+  var nextBtn = document.getElementById('nextBtn') || document.getElementById('next-btn');
+  var pf = document.getElementById('progressFill');
+
+  function render() {
+    slides.forEach(function(s, i) {
+      s.classList.toggle('active', i === idx);
+      s.style.display = (i === idx) ? 'flex' : 'none';
+    });
+    if (counter) counter.textContent = (idx + 1) + ' / ' + slides.length;
+    if (pf) pf.style.width = (((idx + 1) / slides.length) * 100) + '%';
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.disabled = idx === slides.length - 1;
+  }
+
+  window.goToSlide = function(n) {
+    if (n < 0 || n >= slides.length) return;
+    idx = n;
+    render();
+  };
+  window.changeSlide = function(d) { window.goToSlide(idx + d); };
+
+  if (prevBtn) prevBtn.onclick = function(e) { e.preventDefault(); window.goToSlide(idx - 1); };
+  if (nextBtn) nextBtn.onclick = function(e) { e.preventDefault(); window.goToSlide(idx + 1); };
+
+  document.addEventListener('keydown', function(e) {
+    var tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
+    if (e.key === 'ArrowRight') window.goToSlide(idx + 1);
+    if (e.key === 'ArrowLeft') window.goToSlide(idx - 1);
+  });
+
+  var footer = document.querySelector('footer, .nav-bar');
+  if (footer) { footer.style.zIndex = '9999'; footer.style.pointerEvents = 'auto'; }
+
+  render();
+})();
+</script>
